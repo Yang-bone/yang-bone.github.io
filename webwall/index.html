@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebWall — Useful websites</title>
+  <meta name="description" content="A small wall of useful websites, tools and resources.">
+  <style>
+    :root {
+      --bg: #f5f5f2;
+      --paper: #ffffff;
+      --ink: #20221f;
+      --muted: #71756f;
+      --line: #dedfd8;
+      --accent: #385c48;
+      --accent-soft: #e7ede8;
+    }
+
+    [data-theme="dark"] {
+      --bg: #171917;
+      --paper: #202320;
+      --ink: #edf0ea;
+      --muted: #adb3aa;
+      --line: #383c37;
+      --accent: #98b7a4;
+      --accent-soft: #2c3931;
+    }
+
+    body {
+      transition: background-color 260ms ease, color 260ms ease;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .language {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      height: 36px;
+      padding: 0 12px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 180ms ease, background-color 260ms ease;
+    }
+
+    .theme-toggle:hover {
+      transform: rotate(12deg);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 40px;
+      align-items: end;
+      padding: 54px 0 36px;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 0.95;
+      letter-spacing: -4px;
+      animation: intro-in 500ms both;
+    }
+
+    .intro p {
+      margin: 0 0 6px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+      animation: intro-in 500ms 100ms both;
+    }
+
+    @keyframes intro-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding-bottom: 28px;
+    }
+
+    .search {
+      flex: 1;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      padding: 0 14px;
+      color: var(--ink);
+      outline: none;
+      font: inherit;
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .filters {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      height: 44px;
+      padding: 0 15px;
+      white-space: nowrap;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .filter:hover,
+    .filter.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-bottom: 56px;
+    }
+
+    .card {
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      padding: 20px;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 160ms ease, transform 160ms ease, background-color 260ms ease;
+      animation: card-in 420ms both;
+    }
+
+    .card[hidden] { display: none; }
+
+    .card:nth-child(2n) { animation-delay: 40ms; }
+    .card:nth-child(3n) { animation-delay: 80ms; }
+    .card:nth-child(4n) { animation-delay: 120ms; }
+
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:hover {
+      border-color: #adb3aa;
+      transform: translateY(-3px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .site-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    .site-icon img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .tag {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .card h2 {
+      margin: 0 0 7px;
+      font-size: 20px;
+      letter-spacing: -0.4px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .card-arrow {
+      margin-top: auto;
+      padding-top: 20px;
+      color: var(--accent);
+      font-size: 18px;
+      text-align: right;
+    }
+
+    .empty {
+      display: none;
+      grid-column: 1 / -1;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 40px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .pagination {
+      display: grid;
+      gap: 14px;
+      margin: -28px 0 56px;
+    }
+
+    .pagination-main,
+    .pagination-settings {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .pagination-settings {
+      flex-wrap: wrap;
+    }
+
+    .page-button {
+      min-width: 90px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      transition: border-color 160ms ease, background-color 260ms ease;
+    }
+
+    .page-button.compact {
+      min-width: 58px;
+    }
+
+    .page-button:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .page-button:disabled {
+      color: var(--muted);
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .page-info {
+      min-width: 120px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .pagination-settings label,
+    .pagination-settings span {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .page-input {
+      width: 68px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0 8px;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .page-input:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .pagination[hidden] { display: none; }
+
+    .translation-status {
+      min-height: 18px;
+      margin: -16px 0 24px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding-top: 38px;
+      }
+
+      h1 {
+        letter-spacing: -2.5px;
+      }
+
+      .intro p {
+        max-width: 420px;
+      }
+
+      .controls {
+        align-items: stretch;
+        flex-direction: column-reverse;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .shell {
+        width: min(100% - 28px, 1120px);
+      }
+
+      header {
+        min-height: 68px;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 170px;
+      }
+
+      .pagination-main,
+      .pagination-settings {
+        gap: 8px;
+      }
+
+      .page-button {
+        min-width: 78px;
+      }
+
+      footer {
+        gap: 12px;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="./">Web<span>Wall</span></a>
+      <div class="header-actions">
+        <div class="count" data-i18n="count">16 websites</div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">◐</button>
+        <button class="language" id="language" type="button" aria-label="Switch language">中文</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1 data-i18n="title">Useful sites,<br>all in one place.</h1>
+        <p data-i18n="intro">A small collection of things worth keeping nearby. No account, no sign-up, just useful links.</p>
+      </section>
+
+      <section class="controls" aria-label="Site controls">
+        <input class="search" id="search" type="search" placeholder="Search websites…" aria-label="Search websites" data-i18n-placeholder="search">
+        <div class="filters" id="filters">
+          <button class="filter active" type="button" data-filter="All" data-i18n="all">All</button>
+          <button class="filter" type="button" data-filter="Design" data-i18n="design">Design</button>
+          <button class="filter" type="button" data-filter="Development" data-i18n="development">Development</button>
+          <button class="filter" type="button" data-filter="Learning" data-i18n="learning">Learning</button>
+          <button class="filter" type="button" data-filter="Productivity" data-i18n="productivity">Productivity</button>
+          <button class="filter" type="button" data-filter="Entertainment" data-i18n="entertainment">Entertainment</button>
+        </div>
+      </section>
+      <p class="translation-status" id="translation-status" aria-live="polite" hidden></p>
+
+      <section class="grid" id="grid">
+        <a class="card" href="https://fontshare.com/" target="_blank" rel="noopener" data-category="Design" data-search="fontshare fonts typography">
+          <div class="card-top"><span class="site-icon">FS</span><span class="tag" data-i18n="design">Design</span></div>
+          <h2>Fontshare</h2><p data-i18n="fontshare">Free fonts for personal and commercial projects.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://coolors.co/" target="_blank" rel="noopener" data-category="Design" data-search="coolors colors palettes">
+          <div class="card-top"><span class="site-icon">C</span><span class="tag" data-i18n="design">Design</span></div>
+          <h2>Coolors</h2><p data-i18n="coolors">Create and explore color palettes quickly.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://unsplash.com/" target="_blank" rel="noopener" data-category="Design" data-search="unsplash photos images">
+          <div class="card-top"><span class="site-icon">U</span><span class="tag" data-i18n="design">Design</span></div>
+          <h2>Unsplash</h2><p data-i18n="unsplash">High-quality photos for your next project.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://github.com/" target="_blank" rel="noopener" data-category="Development" data-search="github code projects repositories">
+          <div class="card-top"><span class="site-icon">GH</span><span class="tag" data-i18n="development">Development</span></div>
+          <h2>GitHub</h2><p data-i18n="github">Code repositories, projects and open source.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://developer.mozilla.org/" target="_blank" rel="noopener" data-category="Development" data-search="mdn web documentation html css javascript">
+          <div class="card-top"><span class="site-icon">MD</span><span class="tag" data-i18n="development">Development</span></div>
+          <h2>MDN Web Docs</h2><p data-i18n="mdn">Clear documentation for web technologies.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://codepen.io/" target="_blank" rel="noopener" data-category="Development" data-search="codepen frontend code snippets">
+          <div class="card-top"><span class="site-icon">CP</span><span class="tag" data-i18n="development">Development</span></div>
+          <h2>CodePen</h2><p data-i18n="codepen">Try frontend ideas and share small demos.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://www.khanacademy.org/" target="_blank" rel="noopener" data-category="Learning" data-search="khan academy lessons education">
+          <div class="card-top"><span class="site-icon">KA</span><span class="tag" data-i18n="learning">Learning</span></div>
+          <h2>Khan Academy</h2><p data-i18n="khan">Free lessons on math, science and more.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://www.coursera.org/" target="_blank" rel="noopener" data-category="Learning" data-search="coursera courses university learning">
+          <div class="card-top"><span class="site-icon">CO</span><span class="tag" data-i18n="learning">Learning</span></div>
+          <h2>Coursera</h2><p data-i18n="coursera">Online courses from universities and companies.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://exercism.org/" target="_blank" rel="noopener" data-category="Learning" data-search="exercism programming practice coding">
+          <div class="card-top"><span class="site-icon">EX</span><span class="tag" data-i18n="learning">Learning</span></div>
+          <h2>Exercism</h2><p data-i18n="exercism">Practice programming with practical exercises.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://www.notion.so/" target="_blank" rel="noopener" data-category="Productivity" data-search="notion notes documents workspace">
+          <div class="card-top"><span class="site-icon">N</span><span class="tag" data-i18n="productivity">Productivity</span></div>
+          <h2>Notion</h2><p data-i18n="notion">Notes, documents and personal planning.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://calendar.google.com/" target="_blank" rel="noopener" data-category="Productivity" data-search="google calendar schedule">
+          <div class="card-top"><span class="site-icon">GC</span><span class="tag" data-i18n="productivity">Productivity</span></div>
+          <h2>Google Calendar</h2><p data-i18n="calendar">Keep schedules and reminders in one place.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://todo.microsoft.com/" target="_blank" rel="noopener" data-category="Productivity" data-search="microsoft to do tasks lists">
+          <div class="card-top"><span class="site-icon">TD</span><span class="tag" data-i18n="productivity">Productivity</span></div>
+          <h2>Microsoft To Do</h2><p data-i18n="todo">A straightforward app for daily tasks.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://www.youtube.com/" target="_blank" rel="noopener" data-category="Entertainment" data-search="youtube video entertainment">
+          <div class="card-top"><span class="site-icon">YT</span><span class="tag" data-i18n="entertainment">Entertainment</span></div>
+          <h2>YouTube</h2><p data-i18n="youtube">Videos, tutorials, music and live streams.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://open.spotify.com/" target="_blank" rel="noopener" data-category="Entertainment" data-search="spotify music audio">
+          <div class="card-top"><span class="site-icon">S</span><span class="tag" data-i18n="entertainment">Entertainment</span></div>
+          <h2>Spotify</h2><p data-i18n="spotify">Music and podcasts for focused or quiet time.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://itch.io/" target="_blank" rel="noopener" data-category="Entertainment" data-search="itch games indie gaming">
+          <div class="card-top"><span class="site-icon">I</span><span class="tag" data-i18n="entertainment">Entertainment</span></div>
+          <h2>itch.io</h2><p data-i18n="itch">Independent games from small developers.</p><div class="card-arrow">↗</div>
+        </a>
+        <a class="card" href="https://www.are.na/" target="_blank" rel="noopener" data-category="Design" data-search="are.na visual research inspiration">
+          <div class="card-top"><span class="site-icon">A</span><span class="tag" data-i18n="design">Design</span></div>
+          <h2>Are.na</h2><p data-i18n="arena">Collect and connect ideas, links and references.</p><div class="card-arrow">↗</div>
+        </a>
+        <div class="empty" id="empty" data-i18n="empty">No websites found.</div>
+      </section>
+      <nav class="pagination" id="pagination" aria-label="Website pages" hidden>
+        <div class="pagination-main">
+          <button class="page-button" id="previous-page" type="button" data-i18n="previous" disabled>Previous</button>
+          <span class="page-info" id="page-info" aria-live="polite"></span>
+          <button class="page-button" id="next-page" type="button" data-i18n="next">Next</button>
+        </div>
+        <div class="pagination-settings">
+          <label for="page-jump" data-i18n="jumpTo">Go to</label>
+          <input class="page-input" id="page-jump" type="number" min="1" step="1" value="1" required>
+          <span data-i18n="pageUnit">page</span>
+          <button class="page-button compact" id="jump-page" type="button" data-i18n="go">Go</button>
+          <label for="page-size" data-i18n="perPage">Per page</label>
+          <input class="page-input" id="page-size" type="number" min="1" step="1" value="12" required>
+          <span data-i18n="siteUnit">sites</span>
+        </div>
+      </nav>
+    </main>
+
+    <footer>
+      <span>WebWall</span>
+      <span data-i18n="updated">Updated for everyday use</span>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        count: "16 websites",
+        title: "Useful sites,<br>all in one place.",
+        intro: "A small collection of things worth keeping nearby. No account, no sign-up, just useful links.",
+        search: "Search websites…",
+        all: "All",
+        design: "Design",
+        development: "Development",
+        learning: "Learning",
+        productivity: "Productivity",
+        entertainment: "Entertainment",
+        empty: "No websites found.",
+        previous: "Previous",
+        next: "Next",
+        jumpTo: "Go to",
+        pageUnit: "page",
+        go: "Go",
+        perPage: "Per page",
+        siteUnit: "sites",
+        updated: "Updated for everyday use",
+        language: "中文",
+        fontshare: "Free fonts for personal and commercial projects.",
+        coolors: "Create and explore color palettes quickly.",
+        unsplash: "High-quality photos for your next project.",
+        github: "Code repositories, projects and open source.",
+        mdn: "Clear documentation for web technologies.",
+        codepen: "Try frontend ideas and share small demos.",
+        khan: "Free lessons on math, science and more.",
+        coursera: "Online courses from universities and companies.",
+        exercism: "Practice programming with practical exercises.",
+        notion: "Notes, documents and personal planning.",
+        calendar: "Keep schedules and reminders in one place.",
+        todo: "A straightforward app for daily tasks.",
+        youtube: "Videos, tutorials, music and live streams.",
+        spotify: "Music and podcasts for focused or quiet time.",
+        itch: "Independent games from small developers.",
+        arena: "Collect and connect ideas, links and references.",
+        translating: "Translating site descriptions…",
+        translationDone: "Translations provided by MyMemory.",
+        translationError: "Some text could not be translated. Original text is shown.",
+        pageTitle: "WebWall — Useful websites"
+      },
+      zh: {
+        count: "16 个网站",
+        title: "实用网站，<br>都在这里。",
+        intro: "收集了一些值得常备的网站。不需要注册账号，也不用登录，就是方便找到链接。",
+        search: "搜索网站…",
+        all: "全部",
+        design: "设计",
+        development: "开发",
+        learning: "学习",
+        productivity: "效率",
+        entertainment: "娱乐",
+        empty: "没有找到相关网站。",
+        previous: "上一页",
+        next: "下一页",
+        jumpTo: "跳至",
+        pageUnit: "页",
+        go: "前往",
+        perPage: "每页",
+        siteUnit: "个",
+        updated: "持续整理，方便日常使用",
+        language: "English",
+        fontshare: "可用于个人和商业项目的免费字体。",
+        coolors: "快速创建和浏览配色方案。",
+        unsplash: "为你的下一个项目寻找高质量图片。",
+        github: "代码仓库、项目和开源资源。",
+        mdn: "清晰的网页技术文档。",
+        codepen: "尝试前端创意并分享小型演示。",
+        khan: "免费学习数学、科学及更多课程。",
+        coursera: "来自大学和企业的在线课程。",
+        exercism: "通过实际练习提升编程能力。",
+        notion: "笔记、文档和个人计划。",
+        calendar: "把日程和提醒放在一个地方。",
+        todo: "简单好用的日常任务管理工具。",
+        youtube: "视频、教程、音乐和直播。",
+        spotify: "适合专注或休息时听的音乐和播客。",
+        itch: "来自独立开发者的小游戏。",
+        arena: "收集并连接灵感、链接和资料。",
+        translating: "正在翻译网站介绍…",
+        translationDone: "翻译服务：MyMemory",
+        translationError: "部分内容翻译失败，已保留原文。",
+        pageTitle: "WebWall — 实用网站"
+      }
+    };
+
+    const search = document.querySelector("#search");
+    const filters = document.querySelector("#filters");
+    let cards = [...document.querySelectorAll(".card")];
+    const empty = document.querySelector("#empty");
+    const languageButton = document.querySelector("#language");
+    const themeButton = document.querySelector("#theme-toggle");
+    const grid = document.querySelector("#grid");
+    const translationStatus = document.querySelector("#translation-status");
+    const pagination = document.querySelector("#pagination");
+    const previousPageButton = document.querySelector("#previous-page");
+    const nextPageButton = document.querySelector("#next-page");
+    const pageInfo = document.querySelector("#page-info");
+    const pageJumpInput = document.querySelector("#page-jump");
+    const pageSizeInput = document.querySelector("#page-size");
+    const jumpPageButton = document.querySelector("#jump-page");
+    let category = "All";
+    let currentPage = 1;
+    const savedPageSize = Number(localStorage.getItem("webwall-page-size"));
+    let pageSize = Number.isSafeInteger(savedPageSize) && savedPageSize > 0
+      ? savedPageSize
+      : 12;
+    pageSizeInput.value = String(pageSize);
+    let totalPages = 1;
+    let currentLanguage = localStorage.getItem("webwall-language") || "en";
+    let currentTheme = localStorage.getItem("webwall-theme") || "light";
+    let translationRun = 0;
+    const translationCache = new Map();
+    try {
+      const savedTranslations = JSON.parse(localStorage.getItem("webwall-translations") || "[]");
+      if (Array.isArray(savedTranslations)) {
+        savedTranslations.forEach(([key, value]) => {
+          if (typeof key === "string" && typeof value === "string") {
+            translationCache.set(key, value);
+          }
+        });
+      }
+    } catch (error) {
+      console.warn("Could not load saved translations:", error);
+    }
+
+    cards.forEach((card) => {
+      const title = card.querySelector("h2");
+      const description = card.querySelector("p");
+      if (title) card.dataset.originalName = title.textContent;
+      if (description) card.dataset.originalDescription = description.textContent;
+    });
+
+    function applyLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+      document.title = translations[language].pageTitle;
+      document.querySelector('meta[name="description"]').content =
+        language === "zh"
+          ? "一个收集实用网站、工具和资源的小型网站墙。"
+          : "A small wall of useful websites, tools and resources.";
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (key === "title") {
+          element.innerHTML = translations[language][key];
+        } else {
+          element.textContent = translations[language][key];
+        }
+      });
+
+      search.placeholder = translations[language].search;
+      search.setAttribute("aria-label", translations[language].search);
+      languageButton.textContent = translations[language].language;
+      languageButton.setAttribute(
+        "aria-label",
+        language === "en" ? "Switch to Chinese" : "切换到英文"
+      );
+      filters.setAttribute(
+        "aria-label",
+        language === "en" ? "Filter websites" : "筛选网站"
+      );
+      pagination.setAttribute(
+        "aria-label",
+        language === "en" ? "Website pages" : "网站分页"
+      );
+      localStorage.setItem("webwall-language", language);
+      filterCards();
+      updateCount();
+      translateWebsiteContent(language);
+    }
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      if (theme === "dark") {
+        document.documentElement.dataset.theme = "dark";
+        themeButton.textContent = "☀";
+        themeButton.setAttribute(
+          "aria-label",
+          currentLanguage === "en" ? "Switch to light theme" : "切换到浅色主题"
+        );
+      } else {
+        document.documentElement.dataset.theme = "light";
+        themeButton.textContent = "🌙";
+        themeButton.setAttribute(
+          "aria-label",
+          currentLanguage === "en" ? "Switch to dark theme" : "切换到深色主题"
+        );
+      }
+      localStorage.setItem("webwall-theme", theme);
+    }
+
+    function updateCount() {
+      const count = cards.length;
+      const countElement = document.querySelector(".count");
+      countElement.textContent = currentLanguage === "zh"
+        ? `${count} 个网站`
+        : `${count} websites`;
+    }
+
+    function normalizeCategory(value) {
+      const categoryMap = {
+        设计: "Design",
+        开发: "Development",
+        学习: "Learning",
+        效率: "Productivity",
+        娱乐: "Entertainment",
+        all: "All",
+        design: "Design",
+        development: "Development",
+        learning: "Learning",
+        productivity: "Productivity",
+        entertainment: "Entertainment"
+      };
+      const trimmed = value.trim();
+      return categoryMap[trimmed] || categoryMap[trimmed.toLowerCase()] || trimmed;
+    }
+
+    function normalizeUrl(value) {
+      const trimmed = value.trim();
+      return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    }
+
+    function getInitial(name) {
+      const clean = name.trim();
+      return clean ? [...clean][0].toUpperCase() : "?";
+    }
+
+    function getHostname(url) {
+      try {
+        return new URL(url).hostname;
+      } catch {
+        return "";
+      }
+    }
+
+    function createCard(entry) {
+      const card = document.createElement("a");
+      card.className = "card";
+      card.href = entry.url;
+      card.target = "_blank";
+      card.rel = "noopener";
+      card.dataset.category = entry.category;
+      card.dataset.search = `${entry.name} ${entry.description} ${entry.category}`.toLowerCase();
+      card.dataset.originalName = entry.name;
+      card.dataset.originalDescription = entry.description;
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+
+      const icon = document.createElement("span");
+      icon.className = "site-icon";
+      icon.textContent = getInitial(entry.name);
+
+      const hostname = getHostname(entry.url);
+      if (hostname) {
+        const favicon = document.createElement("img");
+        favicon.src = `https://www.google.com/s2/favicons?domain=${hostname}&sz=64`;
+        favicon.alt = "";
+        favicon.addEventListener("error", () => {
+          favicon.remove();
+        });
+        icon.textContent = "";
+        icon.appendChild(favicon);
+      }
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = getCategoryLabel(entry.category);
+
+      top.append(icon, tag);
+
+      const title = document.createElement("h2");
+      title.textContent = entry.name;
+
+      const description = document.createElement("p");
+      description.textContent = entry.description;
+
+      const arrow = document.createElement("div");
+      arrow.className = "card-arrow";
+      arrow.textContent = "↗";
+
+      card.append(top, title, description, arrow);
+      return card;
+    }
+
+    async function translateText(text, targetLanguage) {
+      const sourceLanguage = /[\u3400-\u9fff]/.test(text) ? "zh-CN" : "en";
+      const targetCode = targetLanguage === "zh" ? "zh-CN" : "en";
+      if (sourceLanguage === targetCode) return text;
+
+      const cacheKey = `${sourceLanguage}|${targetCode}|${text}`;
+      if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
+
+      const params = new URLSearchParams({
+        q: text,
+        langpair: `${sourceLanguage}|${targetCode}`
+      });
+      const response = await fetch(`https://api.mymemory.translated.net/get?${params}`);
+      if (!response.ok) {
+        throw new Error(`Translation service returned HTTP ${response.status}`);
+      }
+
+      const result = await response.json();
+      const translated = result.responseData && result.responseData.translatedText;
+      if (result.responseStatus !== 200 || typeof translated !== "string" || !translated.trim()) {
+        throw new Error(`Translation service returned status ${result.responseStatus}`);
+      }
+
+      translationCache.set(cacheKey, translated);
+      try {
+        localStorage.setItem("webwall-translations", JSON.stringify([...translationCache]));
+      } catch (error) {
+        console.warn("Could not save translated text:", error);
+      }
+      return translated;
+    }
+
+    async function translateWebsiteContent(language) {
+      const run = ++translationRun;
+      const jobs = [];
+
+      cards.forEach((card) => {
+        const title = card.querySelector("h2");
+        const description = card.querySelector("p");
+        if (!title || !description) return;
+
+        title.textContent = card.dataset.originalName;
+        description.textContent = card.dataset.originalDescription;
+        const nameIsChinese = /[\u3400-\u9fff]/.test(card.dataset.originalName);
+        const descriptionIsChinese = /[\u3400-\u9fff]/.test(card.dataset.originalDescription);
+
+        if (language === "en" && nameIsChinese) {
+          jobs.push({ element: title, text: card.dataset.originalName });
+        }
+        if ((language === "zh" && !descriptionIsChinese) ||
+            (language === "en" && descriptionIsChinese)) {
+          jobs.push({ element: description, text: card.dataset.originalDescription });
+        }
+      });
+
+      if (!jobs.length) {
+        translationStatus.hidden = true;
+        translationStatus.textContent = "";
+        return;
+      }
+
+      translationStatus.hidden = false;
+      translationStatus.textContent = translations[language].translating;
+      let failed = false;
+
+      for (let index = 0; index < jobs.length; index++) {
+        if (run !== translationRun) return;
+        try {
+          jobs[index].element.textContent = await translateText(jobs[index].text, language);
+        } catch (error) {
+          failed = true;
+          console.error("Website text translation failed:", error);
+        }
+      }
+
+      if (run !== translationRun) return;
+      translationStatus.textContent = failed
+        ? translations[language].translationError
+        : translations[language].translationDone;
+    }
+
+    function getCategoryLabel(category) {
+      const labels = {
+        Design: currentLanguage === "zh" ? "设计" : "Design",
+        Development: currentLanguage === "zh" ? "开发" : "Development",
+        Learning: currentLanguage === "zh" ? "学习" : "Learning",
+        Productivity: currentLanguage === "zh" ? "效率" : "Productivity",
+        Entertainment: currentLanguage === "zh" ? "娱乐" : "Entertainment"
+      };
+      return labels[category] || category;
+    }
+
+    async function loadWebsiteList() {
+      try {
+        const response = await fetch("./weblist", { cache: "no-store" });
+        if (!response.ok) return;
+
+        const text = await response.text();
+        const entries = text.split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter((line) => line && !line.startsWith("#"))
+          .map((line) => line.split("|").map((part) => part.replace(/^\*|\*$/g, "").trim()))
+          .filter((parts) => parts.length >= 4)
+          .map((parts) => ({
+            name: parts[0],
+            description: parts[1],
+            url: normalizeUrl(parts[2]),
+            date: parts[3] || "",
+            category: normalizeCategory(parts[4] || "Other")
+          }))
+          .filter((entry) => entry.name && entry.url);
+
+        if (!entries.length) return;
+
+        document.querySelectorAll(".card").forEach((card) => card.remove());
+        entries.forEach((entry) => grid.insertBefore(createCard(entry), empty));
+        cards = [...document.querySelectorAll(".card")];
+        currentPage = 1;
+        updateCount();
+        filterCards();
+        translateWebsiteContent(currentLanguage);
+      } catch {
+        updateCount();
+      }
+    }
+
+    function filterCards() {
+      const query = search.value.trim().toLowerCase();
+      const matchingCards = cards.filter((card) => {
+        const matchesCategory = category === "All" || card.dataset.category === category;
+        const matchesSearch = !query || card.dataset.search.includes(query) ||
+          card.textContent.toLowerCase().includes(query);
+        const tag = card.querySelector(".tag");
+        if (tag) tag.textContent = getCategoryLabel(card.dataset.category);
+        return matchesCategory && matchesSearch;
+      });
+
+      totalPages = Math.max(1, Math.ceil(matchingCards.length / pageSize));
+      currentPage = Math.min(currentPage, totalPages);
+      const firstVisible = (currentPage - 1) * pageSize;
+      const visibleCards = new Set(matchingCards.slice(firstVisible, firstVisible + pageSize));
+
+      cards.forEach((card) => {
+        card.hidden = !visibleCards.has(card);
+      });
+
+      empty.style.display = matchingCards.length ? "none" : "block";
+      pagination.hidden = matchingCards.length === 0;
+      previousPageButton.disabled = currentPage <= 1;
+      nextPageButton.disabled = currentPage >= totalPages;
+      pageJumpInput.max = String(totalPages);
+      pageJumpInput.value = String(currentPage);
+      pageSizeInput.value = String(pageSize);
+      pageInfo.textContent = currentLanguage === "zh"
+        ? `第 ${currentPage} / ${totalPages} 页 · 共 ${matchingCards.length} 个网站`
+        : `Page ${currentPage} of ${totalPages} · ${matchingCards.length} websites`;
+    }
+
+    function jumpToRequestedPage() {
+      const requestedPage = pageJumpInput.valueAsNumber;
+      if (!Number.isSafeInteger(requestedPage) || requestedPage < 1) {
+        pageJumpInput.reportValidity();
+        return;
+      }
+
+      currentPage = Math.min(requestedPage, totalPages);
+      filterCards();
+      grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest(".filter");
+      if (!button) return;
+      document.querySelectorAll(".filter").forEach((item) => item.classList.remove("active"));
+      button.classList.add("active");
+      category = button.dataset.filter;
+      currentPage = 1;
+      filterCards();
+    });
+
+    search.addEventListener("input", () => {
+      currentPage = 1;
+      filterCards();
+    });
+    previousPageButton.addEventListener("click", () => {
+      if (currentPage <= 1) return;
+      currentPage--;
+      filterCards();
+      grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    nextPageButton.addEventListener("click", () => {
+      if (currentPage >= totalPages) return;
+      currentPage++;
+      filterCards();
+      grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    jumpPageButton.addEventListener("click", jumpToRequestedPage);
+    pageJumpInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") jumpToRequestedPage();
+    });
+    pageSizeInput.addEventListener("change", () => {
+      const requestedSize = pageSizeInput.valueAsNumber;
+      if (!Number.isSafeInteger(requestedSize) || requestedSize < 1) {
+        pageSizeInput.reportValidity();
+        pageSizeInput.value = String(pageSize);
+        return;
+      }
+
+      pageSize = requestedSize;
+      localStorage.setItem("webwall-page-size", String(pageSize));
+      currentPage = 1;
+      filterCards();
+      grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    languageButton.addEventListener("click", () => {
+      applyLanguage(currentLanguage === "en" ? "zh" : "en");
+    });
+    themeButton.addEventListener("click", () => {
+      applyTheme(currentTheme === "light" ? "dark" : "light");
+    });
+
+    applyLanguage(currentLanguage);
+    applyTheme(currentTheme);
+    loadWebsiteList();
+  </script>
+</body>
+</html>

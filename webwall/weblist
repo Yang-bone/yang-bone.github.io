@@ -1,0 +1,302 @@
+# 格式按 *[网站名字] | [网站介绍] | *[网站跳转网址] | [添加时间] | *[类型] | [网站图标(js脚本自动获取)]这样子来, 比如: Github | 代码仓库、项目和开源资源。 | Github.com | 2026.12.5 | 开发 
+# 写下的东西会自动录入到网站中, js脚本获取
+Github | 代码仓库、项目和开源资源。 | Github.com | 2026.12.5 | 开发
+字符粘贴网站 |  | https://uniboy-ops.github.io/ | 2026.12.5 | 开发
+最强scratch | 超多扩展，超多功能 | https://4kx59wv9eecw1.aiforce.cloud/app/app_17ery8e30xq/editor.html | 2026.12.5 | 开发
+Figma | 在线界面设计和原型协作工具。 | https://www.figma.com/ | 2026.12.5 | 设计
+Canva | 在线制作海报、演示文稿和社交媒体图片。 | https://www.canva.com/ | 2026.12.5 | 设计
+Google Fonts | 浏览并使用免费的网页字体。 | https://fonts.google.com/ | 2026.12.5 | 设计
+Iconify | 搜索和使用各种开源图标集。 | https://iconify.design/ | 2026.12.5 | 设计
+Pexels | 免费图片和视频素材。 | https://www.pexels.com/ | 2026.12.5 | 设计
+Gitee | 国内代码托管与开源项目平台。 | https://gitee.com/ | 2026.12.5 | 开发
+GitLab | 代码托管、版本管理和协作平台。 | https://gitlab.com/ | 2026.12.5 | 开发
+Stack Overflow | 查找和讨论编程问题。 | https://stackoverflow.com/ | 2026.12.5 | 开发
+npm | 查找并使用 JavaScript 软件包。 | https://www.npmjs.com/ | 2026.12.5 | 开发
+Vite | 快速的前端开发与构建工具。 | https://vite.dev/ | 2026.12.5 | 开发
+W3School | 查询 HTML、CSS、JavaScript 等网页教程。 | https://www.w3school.com.cn/ | 2026.12.5 | 学习
+freeCodeCamp | 通过课程和练习学习编程。 | https://www.freecodecamp.org/ | 2026.12.5 | 学习
+LeetCode | 练习算法题和准备编程面试。 | https://leetcode.cn/ | 2026.12.5 | 学习
+GeoGebra | 在线使用数学绘图、几何和函数工具。 | https://www.geogebra.org/ | 2026.12.5 | 学习
+Wolfram Alpha | 查询数学、科学和知识问题。 | https://www.wolframalpha.com/ | 2026.12.5 | 学习
+Trello | 用看板整理任务和团队项目。 | https://trello.com/ | 2026.12.5 | 效率
+腾讯文档 | 在线创建和协作编辑文档、表格。 | https://docs.qq.com/ | 2026.12.5 | 效率
+Excalidraw | 在线绘制手绘风格的流程图和草图。 | https://excalidraw.com/ | 2026.12.5 | 效率
+Photopea | 在浏览器中编辑图片和 PSD 文件。 | https://www.photopea.com/ | 2026.12.5 | 设计
+哔哩哔哩 | 看视频、教程和直播。 | https://www.bilibili.com/ | 2026.12.5 | 娱乐
+Dribbble | 浏览设计作品，寻找界面和视觉灵感。 | https://dribbble.com/ | 2026.12.5 | 设计
+Behance | 展示和发现创意设计作品。 | https://www.behance.net/ | 2026.12.5 | 设计
+LottieFiles | 查找和预览网页动画素材。 | https://lottiefiles.com/ | 2026.12.5 | 设计
+Pixabay | 下载免费图片、插画和视频素材。 | https://pixabay.com/ | 2026.12.5 | 设计
+Freepik | 查找插画、图标和设计素材。 | https://www.freepik.com/ | 2026.12.5 | 设计
+Adobe Color | 创建配色方案并探索色彩灵感。 | https://color.adobe.com/ | 2026.12.5 | 设计
+Lucide | 简洁轻量的开源图标库。 | https://lucide.dev/ | 2026.12.5 | 设计
+Heroicons | 为网页界面准备的 SVG 图标集。 | https://heroicons.com/ | 2026.12.5 | 设计
+SVG Repo | 搜索和下载 SVG 图标与插画。 | https://www.svgrepo.com/ | 2026.12.5 | 设计
+Haikei | 在线生成背景、波浪和抽象图形。 | https://haikei.app/ | 2026.12.5 | 设计
+JSFiddle | 在线编写并运行 HTML、CSS 和 JavaScript。 | https://jsfiddle.net/ | 2026.12.5 | 开发
+CodeSandbox | 在浏览器中创建和运行代码项目。 | https://codesandbox.io/ | 2026.12.5 | 开发
+Replit | 在线编写、运行和分享程序。 | https://replit.com/ | 2026.12.5 | 开发
+PyPI | 查找和安装 Python 软件包。 | https://pypi.org/ | 2026.12.5 | 开发
+Docker Hub | 查找和管理容器镜像。 | https://hub.docker.com/ | 2026.12.5 | 开发
+Can I use | 查询浏览器对网页功能的支持情况。 | https://caniuse.com/ | 2026.12.5 | 开发
+Regex101 | 在线编写、测试和解释正则表达式。 | https://regex101.com/ | 2026.12.5 | 开发
+Vercel | 部署前端网站和网页应用。 | https://vercel.com/ | 2026.12.5 | 开发
+Postman | 调试接口并管理 API 请求。 | https://www.postman.com/ | 2026.12.5 | 开发
+DEV Community | 阅读开发者文章并交流编程经验。 | https://dev.to/ | 2026.12.5 | 开发
+edX | 学习大学和机构提供的在线课程。 | https://www.edx.org/ | 2026.12.5 | 学习
+MIT OpenCourseWare | 免费浏览麻省理工学院的课程资料。 | https://ocw.mit.edu/ | 2026.12.5 | 学习
+Brilliant | 通过互动练习学习数学和科学。 | https://brilliant.org/ | 2026.12.5 | 学习
+PhET | 使用互动模拟学习科学与数学。 | https://phet.colorado.edu/ | 2026.12.5 | 学习
+Desmos | 在线绘制函数图像和探索数学关系。 | https://www.desmos.com/calculator | 2026.12.5 | 学习
+Duolingo | 通过短练习学习外语。 | https://www.duolingo.com/ | 2026.12.5 | 学习
+OpenStax | 免费阅读在线教材和学习资料。 | https://openstax.org/ | 2026.12.5 | 学习
+中国大学MOOC | 学习国内高校提供的在线课程。 | https://www.icourse163.org/ | 2026.12.5 | 学习
+学堂在线 | 浏览高校课程和在线学习内容。 | https://www.xuetangx.com/ | 2026.12.5 | 学习
+Project Gutenberg | 阅读免费的公共领域电子书。 | https://www.gutenberg.org/ | 2026.12.5 | 学习
+Todoist | 记录待办事项并安排日常任务。 | https://todoist.com/ | 2026.12.5 | 效率
+Obsidian | 用本地笔记连接想法和资料。 | https://obsidian.md/ | 2026.12.5 | 效率
+飞书 | 在线协作办公、沟通和管理任务。 | https://www.feishu.cn/ | 2026.12.5 | 效率
+石墨文档 | 在线编辑文档和表格并协作分享。 | https://shimo.im/ | 2026.12.5 | 效率
+diagrams.net | 在线绘制流程图、架构图和示意图。 | https://app.diagrams.net/ | 2026.12.5 | 效率
+Miro | 在线白板协作和整理想法。 | https://miro.com/ | 2026.12.5 | 效率
+Airtable | 用表格和视图整理项目数据。 | https://www.airtable.com/ | 2026.12.5 | 效率
+Google Keep | 快速记录便签、清单和提醒。 | https://keep.google.com/ | 2026.12.5 | 效率
+DeepL | 在线翻译文本和文档。 | https://www.deepl.com/ | 2026.12.5 | 效率
+iLovePDF | 在线合并、压缩和转换 PDF 文件。 | https://www.ilovepdf.com/ | 2026.12.5 | 效率
+Steam | 发现、购买和游玩电脑游戏。 | https://store.steampowered.com/ | 2026.12.5 | 娱乐
+Epic Games Store | 浏览电脑游戏和每周优惠。 | https://store.epicgames.com/ | 2026.12.5 | 娱乐
+GOG | 购买和下载电脑游戏。 | https://www.gog.com/ | 2026.12.5 | 娱乐
+Game Jolt | 发现独立游戏和玩家作品。 | https://gamejolt.com/ | 2026.12.5 | 娱乐
+Board Game Arena | 在线和朋友游玩桌面游戏。 | https://boardgamearena.com/ | 2026.12.5 | 娱乐
+Newgrounds | 浏览独立动画、游戏和创作作品。 | https://www.newgrounds.com/ | 2026.12.5 | 娱乐
+4399小游戏 | 在线玩各类网页小游戏。 | https://www.4399.com/ | 2026.12.5 | 娱乐
+抖音 | 浏览短视频和直播内容。 | https://www.douyin.com/ | 2026.12.5 | 娱乐
+豆瓣 | 发现书籍、电影、音乐和兴趣小组。 | https://www.douban.com/ | 2026.12.5 | 娱乐
+Bandcamp | 发现独立音乐并支持音乐人。 | https://bandcamp.com/ | 2026.12.5 | 娱乐
+MDN Web Docs | 查询 Web 平台标准与前端技术文档。 | https://developer.mozilla.org/ | 2026.12.5 | 开发
+GitHub Gist | 快速分享代码片段和笔记。 | https://gist.github.com/ | 2026.12.5 | 开发
+CodePen | 在线编写并展示前端交互案例。 | https://codepen.io/ | 2026.12.5 | 开发
+StackBlitz | 在浏览器中秒开全栈开发环境。 | https://stackblitz.com/ | 2026.12.5 | 开发
+Netlify | 快速部署和托管前端与静态网站。 | https://www.netlify.com/ | 2026.12.5 | 开发
+Cloudflare Pages | 依托边缘网络部署现代网页应用。 | https://pages.cloudflare.com/ | 2026.12.5 | 开发
+Render | 一键部署 Web 服务、数据库和定时任务。 | https://render.com/ | 2026.12.5 | 开发
+Railway | 简化云端应用与数据库部署流程。 | https://railway.com/ | 2026.12.5 | 开发
+Supabase | 开源的后端即服务与 Postgres 数据库平台。 | https://supabase.com/ | 2026.12.5 | 开发
+Firebase | 提供认证、数据库与托管等应用开发服务。 | https://firebase.google.com/ | 2026.12.5 | 开发
+JSONPlaceholder | 提供免费的虚拟 REST API 测试数据。 | https://jsonplaceholder.typicode.com/ | 2026.12.5 | 开发
+JSON Crack | 将 JSON 数据可视化为交互式图表。 | https://jsoncrack.com/ | 2026.12.5 | 开发
+CyberChef | 在浏览器中进行编码、加密与数据分析。 | https://gchq.github.io/CyberChef/ | 2026.12.5 | 开发
+Bundlephobia | 查看 npm 包的体积与下载耗时影响。 | https://bundlephobia.com/ | 2026.12.5 | 开发
+shields.io | 生成开源项目与文档用的状态徽章。 | https://shields.io/ | 2026.12.5 | 开发
+Awesome Search | 检索各类 Awesome 精选资源列表。 | https://awesomelists.top/ | 2026.12.5 | 开发
+Hacker News | 关注科技动态、创业资讯与工程讨论。 | https://news.ycombinator.com/ | 2026.12.5 | 开发
+掘金 | 面向中文开发者的技术文章与分享社区。 | https://juejin.cn/ | 2026.12.5 | 开发
+Linux 命令搜索引擎 | 快速查询常用 Linux 命令参数与用法。 | https://wangchujiang.com/linux-command/ | 2026.12.5 | 开发
+Explainshell | 拆解并解释 Linux 命令行各部分含义。 | https://explainshell.com/ | 2026.12.5 | 开发
+SQLBolt | 通过交互式练习学习 SQL 查询语句。 | https://sqlbolt.com/ | 2026.12.5 | 开发
+Exercism | 通过代码练习与导师反馈提升编程能力。 | https://exercism.org/ | 2026.12.5 | 开发
+Roadmap.sh | 查看各技术方向的学习路线图与指南。 | https://roadmap.sh/ | 2026.12.5 | 开发
+Apache ECharts | 功能丰富的开源数据可视化图表库。 | https://echarts.apache.org/ | 2026.12.5 | 开发
+Chart.js | 简洁易用的响应式 JavaScript 图表库。 | https://www.chartjs.org/ | 2026.12.5 | 开发
+Three.js | 在浏览器中创建和渲染 3D 场景。 | https://threejs.org/ | 2026.12.5 | 开发
+Scratch 官方网站 | 在线创作图形化编程故事、游戏与动画。 | https://scratch.mit.edu/ | 2026.12.5 | 开发
+TurboWarp | 性能优化且支持扩展的 Scratch 编辑器。 | https://turbowarp.org/ | 2026.12.5 | 开发
+PenguinMod | 基于 TurboWarp 的扩展型图形化创作平台。 | https://penguinmod.com/ | 2026.12.5 | 开发
+Hugging Face | 查找开源模型、数据集与 AI 应用演示。 | https://huggingface.co/ | 2026.12.5 | 开发
+Coolors | 快速生成和调整和谐的网页配色方案。 | https://coolors.co/ | 2026.12.5 | 设计
+Realtime Colors | 在真实网页布局中预览字体与配色效果。 | https://www.realtimecolors.com/ | 2026.12.5 | 设计
+Fontsource | 自托管开源字体的 npm 包与字体库。 | https://fontsource.org/ | 2026.12.5 | 设计
+Google Fonts 中文 | 检索和预览适合网页使用的中文字体。 | https://chinese-font.netlify.app/ | 2026.12.5 | 设计
+Bootstrap Icons | 官方推出的简洁 SVG 图标库。 | https://icons.getbootstrap.com/ | 2026.12.5 | 设计
+Tabler Icons | 拥有数千个免费开源线条图标的图标集。 | https://tabler.io/icons | 2026.12.5 | 设计
+Simple Icons | 收集知名品牌与服务 SVG 标志的库。 | https://simpleicons.org/ | 2026.12.5 | 设计
+Uiverse | 收集开源 CSS 与 Tailwind 按钮和组件样式。 | https://uiverse.io/ | 2026.12.5 | 设计
+CSS-Tricks | 分享 CSS 技巧、布局方案与前端经验。 | https://css-tricks.com/ | 2026.12.5 | 设计
+Remove.bg | 在线快速去除图片背景并导出透明图。 | https://www.remove.bg/ | 2026.12.5 | 设计
+TinyPNG | 智能压缩 PNG 和 WebP 图片文件体积。 | https://tinypng.com/ | 2026.12.5 | 设计
+Squoosh | 在浏览器中对比和压缩多种图片格式。 | https://squoosh.app/ | 2026.12.5 | 设计
+Unsplash | 获取高清免费摄影图片素材。 | https://unsplash.com/ | 2026.12.5 | 设计
+Mixkit | 下载免费的短视频、音效与配乐素材。 | https://mixkit.co/ | 2026.12.5 | 设计
+unDraw | 提供可自定义主色的扁平风开源插画。 | https://undraw.co/ | 2026.12.5 | 设计
+Storyset | 在线调整动作与背景的免费矢量插画库。 | https://storyset.com/ | 2026.12.5 | 设计
+Penpot | 开源的在线设计与原型协作平台。 | https://penpot.app/ | 2026.12.5 | 设计
+Spline | 在浏览器中制作交互式 3D 设计与网页元素。 | https://spline.design/ | 2026.12.5 | 设计
+Rive | 创建可响应状态交互的实时动画资产。 | https://rive.app/ | 2026.12.5 | 设计
+Mobbin | 浏览真实 App 与网页的界面设计参考。 | https://mobbin.com/ | 2026.12.5 | 设计
+Awwwards | 评选和展示具有创意与工艺的优秀网站。 | https://www.awwwards.com/ | 2026.12.5 | 设计
+Godly | 收集视觉设计出色的现代网站案例。 | https://godly.website/ | 2026.12.5 | 设计
+Khan Academy | 免费提供数学、科学、计算机等系统课程。 | https://www.khanacademy.org/ | 2026.12.5 | 学习
+Coursera | 合作高校与企业提供的在线课程与证书。 | https://www.coursera.org/ | 2026.12.5 | 学习
+FutureLearn | 汇集国际高校与机构开设的在线课程。 | https://www.futurelearn.com/ | 2026.12.5 | 学习
+Harvard CS50 | 哈佛大学计算机科学导论公开课程网站。 | https://cs50.harvard.edu/ | 2026.12.5 | 学习
+The Odin Project | 免费的全栈 Web 开发自学课程路径。 | https://www.theodinproject.com/ | 2026.12.5 | 学习
+MDN 学习区 | 面向初学者的系统化 Web 开发学习指南。 | https://developer.mozilla.org/zh-CN/docs/Learn | 2026.12.5 | 学习
+牛客网 | 提供编程刷题、笔试面经与求职交流。 | https://www.nowcoder.com/ | 2026.12.5 | 学习
+洛谷 | 面向信息学竞赛与算法学习的刷题社区。 | https://www.luogu.com.cn/ | 2026.12.5 | 学习
+Codewars | 通过挑战编程 Kata 提升代码实战能力。 | https://www.codewars.com/ | 2026.12.5 | 学习
+TypingClub | 通过循序渐进的课程练习盲打与打字速度。 | https://www.typingclub.com/ | 2026.12.5 | 学习
+Monkeytype | 简洁可定制的在线打字测速与练习网站。 | https://monkeytype.com/ | 2026.12.5 | 学习
+Quizlet | 使用抽认卡和测验模式记忆词汇与知识点。 | https://quizlet.com/ | 2026.12.5 | 学习
+AnkiWeb | 同步与复习间隔重复记忆卡片的网页端。 | https://ankiweb.net/ | 2026.12.5 | 学习
+Wikipedia | 自由协作的多语言百科全书参考资料库。 | https://zh.wikipedia.org/ | 2026.12.5 | 学习
+萌娘百科 | 收录 ACG 与网络亚文化词条的百科网站。 | https://zh.moegirl.org.cn/ | 2026.12.5 | 学习
+arXiv | 开放获取物理学、数学与计算机预印本论文。 | https://arxiv.org/ | 2026.12.5 | 学习
+Google 学术 | 检索跨学科的学术论文、学位论文与引文。 | https://scholar.google.com/ | 2026.12.5 | 学习
+Internet Archive | 保存网页历史快照、图书、音视频与软件。 | https://archive.org/ | 2026.12.5 | 学习
+BBC Learning English | 提供英语听力、词汇与语法学习节目。 | https://www.bbc.co.uk/learningenglish/ | 2026.12.5 | 学习
+TED | 观看各领域演讲者分享的短讲与创意观点。 | https://www.ted.com/ | 2026.12.5 | 学习
+Notion | 整合笔记、知识库、任务与数据库的工作空间。 | https://www.notion.so/ | 2026.12.5 | 效率
+Wolai | 支持块编辑与多维视图的在线笔记协作工具。 | https://www.wolai.com/ | 2026.12.5 | 效率
+语雀 | 面向团队与个人的在线文档与知识库工具。 | https://www.yuque.com/ | 2026.12.5 | 效率
+金山文档 | 支持多人实时协作的在线文档与表格平台。 | https://www.kdocs.cn/ | 2026.12.5 | 效率
+Linear | 专注于速度与规范的软件研发任务管理工具。 | https://linear.app/ | 2026.12.5 | 效率
+ClickUp | 整合任务、文档、目标与时间追踪的项目平台。 | https://clickup.com/ | 2026.12.5 | 效率
+Toggl Track | 简洁直观的时间记录与工时统计工具。 | https://toggl.com/track/ | 2026.12.5 | 效率
+番茄钟在线 | 在浏览器中使用的专注计时与休息提醒工具。 | https://pomofocus.io/ | 2026.12.5 | 效率
+Whimsical | 快速绘制流程图、思维导图与线框草图。 | https://whimsical.com/ | 2026.12.5 | 效率
+XMind 在线 | 创建和整理结构清晰的思维导图。 | https://xmind.app/ | 2026.12.5 | 效率
+Carbon | 将代码片段生成美观的高清分享图片。 | https://carbon.now.sh/ | 2026.12.5 | 效率
+Raycast | 提升桌面操作与工作流效率的启动器工具。 | https://www.raycast.com/ | 2026.12.5 | 效率
+Bitwarden | 开源且跨平台的密码管理与安全存储工具。 | https://bitwarden.com/ | 2026.12.5 | 效率
+1Password | 管理登录凭据、通行密钥与敏感资料的工具。 | https://1password.com/ | 2026.12.5 | 效率
+Syncthing | 在多台设备之间点对点同步文件的开源工具。 | https://syncthing.net/ | 2026.12.5 | 效率
+Convertio | 在线转换文档、图片、音视频与压缩包格式。 | https://convertio.co/zh/ | 2026.12.5 | 效率
+CloudConvert | 支持多种文件格式高质量转换的在线工具。 | https://cloudconvert.com/ | 2026.12.5 | 效率
+Smallpdf | 在线处理 PDF 合并、拆分、压缩与转换。 | https://smallpdf.com/ | 2026.12.5 | 效率
+PDF24 Tools | 提供免费的浏览器端与桌面端 PDF 工具集。 | https://tools.pdf24.org/ | 2026.12.5 | 效率
+临时邮箱 Temp Mail | 生成一次性临时电子邮箱接收验证邮件。 | https://temp-mail.org/ | 2026.12.5 | 效率
+JSON Formatter | 格式化、校验与美化 JSON 文本的工具。 | https://jsonformatter.curiousconcept.com/ | 2026.12.5 | 效率
+Diffchecker | 在线对比两段文本或文件的差异内容。 | https://www.diffchecker.com/ | 2026.12.5 | 效率
+Cronitor Crontab | 在线生成和解析定时任务 Cron 表达式。 | https://crontab.guru/ | 2026.12.5 | 效率
+Gitmoji | 为 Git 提交信息挑选合适表情符号的指南。 | https://gitmoji.dev/ | 2026.12.5 | 效率
+YouTube | 观看长视频、教程、音乐与创作者频道。 | https://www.youtube.com/ | 2026.12.5 | 娱乐
+小红书 | 浏览生活方式、攻略分享与图文短视频。 | https://www.xiaohongshu.com/ | 2026.12.5 | 娱乐
+知乎 | 参与问答讨论、阅读深度回答与专栏文章。 | https://www.zhihu.com/ | 2026.12.5 | 娱乐
+V2EX | 面向创意工作者与程序员的交流讨论社区。 | https://www.v2ex.com/ | 2026.12.5 | 娱乐
+Reddit | 按兴趣版块浏览全球话题与社区讨论。 | https://www.reddit.com/ | 2026.12.5 | 娱乐
+Twitch | 观看游戏直播、电竞赛事与实时互动节目。 | https://www.twitch.tv/ | 2026.12.5 | 娱乐
+Spotify | 在线收听音乐歌单、专辑与播客节目。 | https://open.spotify.com/ | 2026.12.5 | 娱乐
+SoundCloud | 发现独立音乐人作品、混音与原创音轨。 | https://soundcloud.com/ | 2026.12.5 | 娱乐
+网易云音乐 | 听歌、浏览歌单与参与音乐评论社区。 | https://music.163.com/ | 2026.12.5 | 娱乐
+QQ音乐 | 收听华语与海外曲库、MV 与歌单推荐。 | https://y.qq.com/ | 2026.12.5 | 娱乐
+itch.io | 发布和试玩独立游戏、小游戏与游戏素材。 | https://itch.io/ | 2026.12.5 | 娱乐
+Poki | 在浏览器中免费畅玩各类在线休闲小游戏。 | https://poki.com/ | 2026.12.5 | 娱乐
+CrazyGames | 汇集射击、赛车、益智等类型的网页小游戏。 | https://www.crazygames.com/ | 2026.12.5 | 娱乐
+GeoGuessr | 根据街景线索猜测世界地理位置的推理游戏。 | https://www.geoguessr.com/ | 2026.12.5 | 娱乐
+Neal.fun | 体验充满创意与趣味的互动网页小实验。 | https://neal.fun/ | 2026.12.5 | 娱乐
+A Soft Murmur | 混合雨声、雷声、咖啡馆等白噪音助眠专注。 | https://asoftmurmur.com/ | 2026.12.5 | 娱乐
+Radio Garden | 通过地球仪收听世界各地的实时广播电台。 | https://radio.garden/ | 2026.12.5 | 娱乐
+IMDb | 查询电影、剧集与演员的资料、评分与花絮。 | https://www.imdb.com/ | 2026.12.5 | 娱乐
+Letterboxd | 记录观影日记、撰写影评与整理片单。 | https://letterboxd.com/ | 2026.12.5 | 娱乐
+Bangumi 番组计划 | 记录动画、漫画、游戏与音乐的评分与进度。 | https://bgm.tv/ | 2026.12.5 | 娱乐
+MyAnimeList | 查询日本动画与漫画条目、排行与社区讨论。 | https://myanimelist.net/ | 2026.12.5 | 娱乐
+BoardGameGeek | 查阅桌游规则、测评、评分与玩家社群。 | https://boardgamegeek.com/ | 2026.12.5 | 娱乐
+Chess.com | 在线对战国际象棋、做战术题与复盘棋局。 | https://www.chess.com/ | 2026.12.5 | 娱乐
+Lichess | 免费无广告的开源在线国际象棋对战平台。 | https://lichess.org/ | 2026.12.5 | 娱乐
+Sporcle | 挑战地理、历史、影视与流行文化知识小测验。 | https://www.sporcle.com/ | 2026.12.5 | 娱乐
+SegmentFault 思否 | 中文编程问答与开发者技术交流社区。 | https://segmentfault.com/ | 2026.12.5 | 开发
+阮一峰的网络日志 | 阅读前端技术、科技动态与开发随笔。 | https://www.ruanyifeng.com/blog/ | 2026.12.5 | 学习
+少数派 | 发现数字工具、效率技巧与高质量应用推荐。 | https://sspai.com/ | 2026.12.5 | 效率
+Pinterest | 收集视觉灵感、设计参考与创意图板。 | https://www.pinterest.com/ | 2026.12.5 | 设计
+WebAIM Contrast Checker | 检查网页文字与背景颜色对比度是否达标。 | https://webaim.org/resources/contrastchecker/ | 2026.12.5 | 设计
+AllMusic | 查询音乐专辑、流派风格与艺术家资料库。 | https://www.allmusic.com/ | 2026.12.5 | 娱乐
+CodeSandbox Templates | 浏览与复用常见前端框架模板。 | https://codesandbox.io/templates | 2026.12.5 | 开发
+Bun | 极速的 JavaScript 运行时、打包器与包管理器。 | https://bun.sh/ | 2026.12.5 | 开发
+Deno | 现代化的 JavaScript 与 TypeScript 运行时环境。 | https://deno.com/ | 2026.12.5 | 开发
+Node.js | 基于 Chrome V8 的服务端 JavaScript 运行环境。 | https://nodejs.org/ | 2026.12.5 | 开发
+TypeScript | 带静态类型系统的 JavaScript 超集官方文档。 | https://www.typescriptlang.org/ | 2026.12.5 | 开发
+Tailwind CSS | 实用优先的原子化 CSS 框架文档。 | https://tailwindcss.com/ | 2026.12.5 | 开发
+React 官方文档 | 构建用户界面的 JavaScript 库学习与参考。 | https://react.dev/ | 2026.12.5 | 开发
+Vue.js | 渐进式 JavaScript 前端框架官方网站。 | https://vuejs.org/ | 2026.12.5 | 开发
+Next.js | 面向全栈 Web 应用的 React 框架。 | https://nextjs.org/ | 2026.12.5 | 开发
+Astro | 专注内容驱动网站的高性能 Web 框架。 | https://astro.build/ | 2026.12.5 | 开发
+Playwright | 跨浏览器的现代端到端网页自动化测试框架。 | https://playwright.dev/ | 2026.12.5 | 开发
+Vitest | 由 Vite 驱动的极速单元测试框架。 | https://vitest.dev/ | 2026.12.5 | 开发
+ESLint | 可插拔的 JavaScript 与 TypeScript 代码检查工具。 | https://eslint.org/ | 2026.12.5 | 开发
+Prettier | 支持多语言的代码自动格式化工具。 | https://prettier.io/ | 2026.12.5 | 开发
+Homebrew | macOS 与 Linux 常用的命令行软件包管理器。 | https://brew.sh/ | 2026.12.5 | 开发
+Git 官方文档 | 分布式版本控制系统命令与原理参考。 | https://git-scm.com/ | 2026.12.5 | 开发
+Sourcegraph | 跨代码库检索与阅读开源代码的工具平台。 | https://sourcegraph.com/ | 2026.12.5 | 开发
+Web.dev | Google 提供的现代网页性能与最佳实践指南。 | https://web.dev/ | 2026.12.5 | 开发
+CSS Grid Garden | 通过小游戏练习 CSS Grid 网格布局。 | https://cssgridgarden.com/ | 2026.12.5 | 开发
+Flexbox Froggy | 通过互动关卡练习 CSS Flexbox 弹性布局。 | https://flexboxfroggy.com/ | 2026.12.5 | 开发
+Snapdrop | 局域网内免安装跨设备快速互传文件。 | https://snapdrop.net/ | 2026.12.5 | 效率
+LocalSend | 开源跨平台的局域网离线文件传输工具。 | https://localsend.org/ | 2026.12.5 | 效率
+WeTransfer | 简单快捷的大文件在线发送与中转服务。 | https://wetransfer.com/ | 2026.12.5 | 效率
+Wormhole | 端到端加密的临时大文件安全分享工具。 | https://wormhole.app/ | 2026.12.5 | 效率
+Tldraw | 轻巧流畅的在线无限画布与草图白板。 | https://www.tldraw.com/ | 2026.12.5 | 效率
+Heptabase | 面向深度思考与视觉化卡片整理的笔记工具。 | https://heptabase.com/ | 2026.12.5 | 效率
+Logseq | 本地优先、支持大纲与双向链接的知识库工具。 | https://logseq.com/ | 2026.12.5 | 效率
+Zotero | 开源免费的文献管理与学术引用整理工具。 | https://www.zotero.org/ | 2026.12.5 | 效率
+Calendly | 自动化预约会议时间与日程安排的工具。 | https://calendly.com/ | 2026.12.5 | 效率
+Loom | 快速录制屏幕与摄像头讲解视频的工具。 | https://www.loom.com/ | 2026.12.5 | 效率
+Screenity | 免费开源且无水印的浏览器录屏与标注工具。 | https://screenity.io/ | 2026.12.5 | 效率
+Photopea 模板 | 在线浏览与编辑常见海报和设计模板。 | https://www.photopea.com/templates/ | 2026.12.5 | 设计
+Color Hunt | 精选每日更新的网页与界面配色方案库。 | https://colorhunt.co/ | 2026.12.5 | 设计
+UI Gradients | 浏览和复制适合背景与按钮的渐变色组合。 | https://uigradients.com/ | 2026.12.5 | 设计
+CSS Scan | 在网页中实时查看与复制元素 CSS 样式。 | https://getcssscan.com/ | 2026.12.5 | 设计
+Feather Icons | 简洁统一的开源线性矢量图标库。 | https://feathericons.com/ | 2026.12.5 | 设计
+Phosphor Icons | 拥有多种粗细风格的灵活开源图标集。 | https://phosphoricons.com/ | 2026.12.5 | 设计
+Flaticon | 海量矢量图标与贴纸素材下载平台。 | https://www.flaticon.com/ | 2026.12.5 | 设计
+Noun Project | 收录大量概念化单色图标与图形符号。 | https://thenounproject.com/ | 2026.12.5 | 设计
+Freesound | 共享创作共用协议音效与环境音素材库。 | https://freesound.org/ | 2026.12.5 | 设计
+Pixabay Music | 免费下载可用于视频与项目的背景音乐与音效。 | https://pixabay.com/music/ | 2026.12.5 | 设计
+Pexels Videos | 免费获取高清视频素材用于剪辑与网页背景。 | https://www.pexels.com/videos/ | 2026.12.5 | 设计
+Shots.so | 为产品截图与展示图生成精美样机边框。 | https://shots.so/ | 2026.12.5 | 设计
+Meta Tags | 预览和调试网页在社交媒体分享时的卡片效果。 | https://metatags.io/ | 2026.12.5 | 设计
+Type Scale | 计算与预览协调一致的网页字体字号层级。 | https://typescale.com/ | 2026.12.5 | 设计
+3Blue1Brown | 以直观动画讲解数学与线性代数等核心概念。 | https://www.3blue1brown.com/ | 2026.12.5 | 学习
+CrashCourse | 节奏明快的历史、科学、文学等主题科普视频。 | https://thecrashcourse.com/ | 2026.12.5 | 学习
+NPTEL | 印度理工学院等高校提供的工程与科学公开课。 | https://nptel.ac.in/ | 2026.12.5 | 学习
+Coursera 免费课程 | 检索可旁听学习的高校与企业在线课程。 | https://www.coursera.org/courses | 2026.12.5 | 学习
+Class Central | 汇总全球各大慕课平台课程与评价的索引站。 | https://www.classcentral.com/ | 2026.12.5 | 学习
+MDN 浏览器兼容性 | 查询 Web API 与 CSS 属性在各浏览器的支持详情。 | https://caniuse.com/ | 2026.12.5 | 开发
+Learn Git Branching | 通过交互式可视化练习掌握 Git 分支合并操作。 | https://learngitbranching.js.org/ | 2026.12.5 | 开发
+OverTheWire | 通过闯关游戏学习 Linux 命令行与网络安全基础。 | https://overthewire.org/wargames/ | 2026.12.5 | 学习
+TryHackMe | 循序渐进的网络安全与渗透测试实战学习平台。 | https://tryhackme.com/ | 2026.12.5 | 学习
+Hack The Box | 提供靶机实操与网络安全技能提升环境。 | https://www.hackthebox.com/ | 2026.12.5 | 学习
+Kaggle | 数据科学竞赛、公开数据集与在线 Notebook 平台。 | https://www.kaggle.com/ | 2026.12.5 | 学习
+Papers with Code | 关联机器学习论文、代码实现与基准榜单。 | https://paperswithcode.com/ | 2026.12.5 | 学习
+Distill | 以交互式可视化形式呈现机器学习深度解析文章。 | https://distill.pub/ | 2026.12.5 | 学习
+Wolfram MathWorld | 详尽权威的在线数学百科与公式参考库。 | https://mathworld.wolfram.com/ | 2026.12.5 | 学习
+ChemLibreTexts | 开放获取的化学在线教材与参考资料库。 | https://chem.libretexts.org/ | 2026.12.5 | 学习
+Standard Ebooks | 排版精美的免费公共领域经典电子书制作项目。 | https://standardebooks.org/ | 2026.12.5 | 学习
+LibriVox | 志愿者朗读的免费公共领域有声书资源库。 | https://librivox.org/ | 2026.12.5 | 学习
+Open Library | 开放借阅与检索全球图书条目的数字图书馆。 | https://openlibrary.org/ | 2026.12.5 | 学习
+Jisho | 便捷实用的日语词典、汉字查询与例句检索工具。 | https://jisho.org/ | 2026.12.5 | 学习
+汉典 | 查询汉字笔顺、字义、说文解字与词语的参考站。 | https://www.zdic.net/ | 2026.12.5 | 学习
+Forvo | 收录母语者真人发音的全球词汇读音库。 | https://forvo.com/ | 2026.12.5 | 学习
+Linguee | 提供双语对照真实语境例句的词典与翻译工具。 | https://www.linguee.com/ | 2026.12.5 | 学习
+Keybr | 根据打字弱项动态生成训练文本的盲打练习网站。 | https://www.keybr.com/ | 2026.12.5 | 学习
+10fastfingers | 快速测试打字速度与词汇准确率的在线工具。 | https://10fastfingers.com/ | 2026.12.5 | 学习
+ZType | 将打字练习融入太空射击玩法的趣味小游戏。 | https://zty.pe/ | 2026.12.5 | 娱乐
+Little Alchemy 2 | 通过组合元素合成新事物的创意益智小游戏。 | https://littlealchemy2.com/ | 2026.12.5 | 娱乐
+Bored Panda | 汇集趣味摄影、创意艺术与轻松生活故事。 | https://www.boredpanda.com/ | 2026.12.5 | 娱乐
+Atlas Obscura | 探索全球奇特景点、冷门历史与隐秘地标。 | https://www.atlasobscura.com/ | 2026.12.5 | 娱乐
+Windy | 实时展示全球风场、降雨、云图与气象数据的地图。 | https://www.windy.com/ | 2026.12.5 | 娱乐
+Flightradar24 | 实时追踪全球民航航班飞行轨迹的地图服务。 | https://www.flightradar24.com/ | 2026.12.5 | 娱乐
+MarineTraffic | 实时查看全球船舶航线与港口动态的地图平台。 | https://www.marinetraffic.com/ | 2026.12.5 | 娱乐
+MyNoise | 可精细调节频段声部的自定义背景音与白噪音站。 | https://mynoise.net/ | 2026.12.5 | 娱乐
+Poolside FM | 怀旧夏日氛围的在线音乐电台与视觉体验。 | https://poolside.fm/ | 2026.12.5 | 娱乐
+Discogs | 庞大的音乐唱片数据库与二手黑胶/CD 交易市场。 | https://www.discogs.com/ | 2026.12.5 | 娱乐
+Rotten Tomatoes | 汇总影评人与观众评分的电影与剧集参考站。 | https://www.rottentomatoes.com/ | 2026.12.5 | 娱乐
+Metacritic | 综合媒体评分的电影、游戏、剧集与专辑聚合站。 | https://www.metacritic.com/ | 2026.12.5 | 娱乐
+OpenCritic | 聚焦电子游戏媒体评测与综合评分的聚合平台。 | https://opencritic.com/ | 2026.12.5 | 娱乐
+HowLongToBeat | 查询各类电子游戏主线与全收集通关时长的数据库。 | https://howlongtobeat.com/ | 2026.12.5 | 娱乐
+PCGamingWiki | 记录 PC 游戏兼容性、画质设置与修复方案的百科。 | https://www.pcgamingwiki.com/ | 2026.12.5 | 娱乐
+SteamDB | 追踪 Steam 游戏折扣历史、在线人数与更新记录。 | https://steamdb.info/ | 2026.12.5 | 娱乐
+NGA | 覆盖游戏攻略、硬件数码与综合讨论的中文社区。 | https://bbs.nga.cn/ | 2026.12.5 | 娱乐
+机核 GCORES | 聚焦游戏文化、播客与泛娱乐内容的中文媒体。 | https://www.gcores.com/ | 2026.12.5 | 娱乐
+游民星空 | 提供游戏资讯、攻略评测与单机动态的中文站点。 | https://www.gamersky.com/ | 2026.12.5 | 娱乐
+动漫之家 | 浏览漫画、动画资讯与相关作品条目的平台。 | https://www.dmzj.com/ | 2026.12.5 | 娱乐
+AniList | 追踪动画与漫画观看进度、评分与榜单的社区站。 | https://anilist.co/ | 2026.12.5 | 娱乐
+Kitsu | 记录动画、漫画进度并参与社群讨论的平台。 | https://kitsu.app/ | 2026.12.5 | 娱乐
+Setlist.fm | 收录音乐人历年演唱会歌单与演出记录的数据库。 | https://www.setlist.fm/ | 2026.12.5 | 娱乐
+MusicBrainz | 开放编辑的全球音乐元数据与曲目信息库。 | https://musicbrainz.org/ | 2026.12.5 | 娱乐
+Fandom | 汇集各类游戏、影视与动漫粉丝维基百科的平台。 | https://www.fandom.com/ | 2026.12.5 | 娱乐
+TV Tropes | 梳理影视、文学与游戏常见叙事套路与梗的百科。 | https://tvtropes.org/ | 2026.12.5 | 娱乐
+XKCD | 以极简火柴人漫画探讨科学、逻辑与程序员日常。 | https://xkcd.com/ | 2026.12.5 | 娱乐
+书格 | 自由开放的在线古籍善本高清数字图书馆。 | https://new.shuge.org/ | 2026.12.5 | 学习
+全历史 | 用时空地图与关系图谱串联中外历史脉络。 | https://www.allhistory.com/ | 2026.12.5 | 学习
+FutureMe | 给未来的自己写一封定时投递的跨时空信件。 | https://www.futureme.org/ | 2026.12.5 | 娱乐
+Weave Silk | 随鼠标轨迹生成对称流光艺术图案的交互画板。 | http://weavesilk.com/ | 2026.12.5 | 娱乐
