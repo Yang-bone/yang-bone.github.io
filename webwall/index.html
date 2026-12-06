@@ -135,10 +135,14 @@
     }
 
     .controls {
+      display: grid;
+      gap: 12px;
+      padding-bottom: 28px;
+    }
+
+    .search-row {
       display: flex;
       gap: 10px;
-      align-items: center;
-      padding-bottom: 28px;
     }
 
     .search {
@@ -151,6 +155,23 @@
       color: var(--ink);
       outline: none;
       font: inherit;
+    }
+
+    .search-mode {
+      min-width: 140px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .search-mode:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
     }
 
     .search:focus {
@@ -166,6 +187,14 @@
     }
 
     .filters::-webkit-scrollbar { display: none; }
+
+    .search-status {
+      margin: -18px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .search-status[hidden] { display: none; }
 
     .filter {
       border: 1px solid var(--line);
@@ -396,8 +425,15 @@
       }
 
       .controls {
-        align-items: stretch;
-        flex-direction: column-reverse;
+        gap: 10px;
+      }
+
+      .search-row {
+        flex-direction: column;
+      }
+
+      .search-mode {
+        width: 100%;
       }
 
       .grid {
@@ -460,7 +496,14 @@
       </section>
 
       <section class="controls" aria-label="Site controls">
-        <input class="search" id="search" type="search" placeholder="Search websites…" aria-label="Search websites" data-i18n-placeholder="search">
+        <div class="search-row">
+          <input class="search" id="search" type="search" placeholder="Search websites…" aria-label="Search websites" data-i18n-placeholder="search">
+          <select class="search-mode" id="search-mode" aria-label="Search by">
+            <option value="website" data-i18n="searchWebsite">Website name</option>
+            <option value="description" data-i18n="searchDescription">Description</option>
+            <option value="url" data-i18n="searchUrl">Website URL</option>
+          </select>
+        </div>
         <div class="filters" id="filters">
           <button class="filter active" type="button" data-filter="All" data-i18n="all">All</button>
           <button class="filter" type="button" data-filter="Design" data-i18n="design">Design</button>
@@ -470,6 +513,7 @@
           <button class="filter" type="button" data-filter="Entertainment" data-i18n="entertainment">Entertainment</button>
         </div>
       </section>
+      <p class="search-status" id="search-status" aria-live="polite" hidden></p>
       <p class="translation-status" id="translation-status" aria-live="polite" hidden></p>
 
       <section class="grid" id="grid">
@@ -570,6 +614,11 @@
         title: "Useful sites,<br>all in one place.",
         intro: "A small collection of things worth keeping nearby. No account, no sign-up, just useful links.",
         search: "Search websites…",
+        searchWebsite: "Website name",
+        searchDescription: "Description",
+        searchUrl: "Website URL",
+        searchBy: "Search by",
+        correctedSearch: "Showing close description matches for",
         all: "All",
         design: "Design",
         development: "Development",
@@ -612,6 +661,11 @@
         title: "实用网站，<br>都在这里。",
         intro: "收集了一些值得常备的网站。不需要注册账号，也不用登录，就是方便找到链接。",
         search: "搜索网站…",
+        searchWebsite: "网站名称",
+        searchDescription: "网站简介",
+        searchUrl: "网址",
+        searchBy: "搜索方式",
+        correctedSearch: "已按相近简介显示结果：",
         all: "全部",
         design: "设计",
         development: "开发",
@@ -652,6 +706,8 @@
     };
 
     const search = document.querySelector("#search");
+    const searchMode = document.querySelector("#search-mode");
+    const searchStatus = document.querySelector("#search-status");
     const filters = document.querySelector("#filters");
     let cards = [...document.querySelectorAll(".card")];
     const empty = document.querySelector("#empty");
@@ -668,6 +724,10 @@
     const jumpPageButton = document.querySelector("#jump-page");
     let category = "All";
     let currentPage = 1;
+    const savedSearchMode = localStorage.getItem("webwall-search-mode");
+    if (["website", "description", "url"].includes(savedSearchMode)) {
+      searchMode.value = savedSearchMode;
+    }
     const savedPageSize = Number(localStorage.getItem("webwall-page-size"));
     let pageSize = Number.isSafeInteger(savedPageSize) && savedPageSize > 0
       ? savedPageSize
@@ -718,6 +778,7 @@
 
       search.placeholder = translations[language].search;
       search.setAttribute("aria-label", translations[language].search);
+      searchMode.setAttribute("aria-label", translations[language].searchBy);
       languageButton.textContent = translations[language].language;
       languageButton.setAttribute(
         "aria-label",
@@ -977,15 +1038,130 @@
       }
     }
 
+    function normalizeSearchText(value) {
+      return value.toLocaleLowerCase().replace(/\s+/g, "");
+    }
+
+    function getSearchableText(card, mode) {
+      if (mode === "website") {
+        return `${card.dataset.originalName || ""} ${card.querySelector("h2")?.textContent || ""}`;
+      }
+      if (mode === "description") {
+        return `${card.dataset.originalDescription || ""} ${card.querySelector("p")?.textContent || ""}`;
+      }
+      return `${card.href} ${new URL(card.href).hostname}`;
+    }
+
+    function editDistanceAtMostOne(left, right) {
+      const a = [...left];
+      const b = [...right];
+      if (Math.abs(a.length - b.length) > 1) return 2;
+
+      const row = Array.from({ length: b.length + 1 }, (_, index) => index);
+      for (let i = 1; i <= a.length; i++) {
+        let diagonal = row[0];
+        row[0] = i;
+        let rowMinimum = row[0];
+
+        for (let j = 1; j <= b.length; j++) {
+          const previous = row[j];
+          row[j] = Math.min(
+            row[j] + 1,
+            row[j - 1] + 1,
+            diagonal + (a[i - 1] === b[j - 1] ? 0 : 1)
+          );
+          diagonal = previous;
+          rowMinimum = Math.min(rowMinimum, row[j]);
+        }
+
+        if (rowMinimum > 1) return 2;
+      }
+      return row[b.length];
+    }
+
+    function findClosestChinesePhrase(query, text) {
+      if (!/[\u3400-\u9fff]/.test(query) || !/[\u3400-\u9fff]/.test(text)) return null;
+
+      const queryChars = [...query];
+      const textChars = [...text];
+      if (queryChars.length > 60) return null;
+      const minLength = Math.min(4, queryChars.length);
+      let best = null;
+
+      for (let length = Math.min(queryChars.length, 8); length >= minLength; length--) {
+        for (let queryStart = 0; queryStart + length <= queryChars.length; queryStart++) {
+          const queryPart = queryChars.slice(queryStart, queryStart + length).join("");
+          for (let candidateLength = Math.max(minLength, length - 1);
+            candidateLength <= length + 1;
+            candidateLength++) {
+            for (let textStart = 0; textStart + candidateLength <= textChars.length; textStart++) {
+              const candidate = textChars.slice(textStart, textStart + candidateLength).join("");
+              const distance = editDistanceAtMostOne(queryPart, candidate);
+              if (distance > 1 || (distance === 0 && queryPart === candidate)) continue;
+
+              const match = {
+                queryStart,
+                queryLength: length,
+                queryPart,
+                candidate,
+                distance
+              };
+              if (!best ||
+                  match.queryLength > best.queryLength ||
+                  (match.queryLength === best.queryLength && match.distance < best.distance)) {
+                best = match;
+              }
+            }
+          }
+        }
+        if (best && best.queryLength === length) break;
+      }
+
+      return best;
+    }
+
     function filterCards() {
       const query = search.value.trim().toLowerCase();
-      const matchingCards = cards.filter((card) => {
-        const matchesCategory = category === "All" || card.dataset.category === category;
-        const matchesSearch = !query || card.dataset.search.includes(query) ||
-          card.textContent.toLowerCase().includes(query);
+      const normalizedQuery = normalizeSearchText(query);
+      const categoryCards = cards.filter((card) =>
+        category === "All" || card.dataset.category === category
+      );
+      let matchingCards = categoryCards.filter((card) =>
+        !normalizedQuery ||
+        normalizeSearchText(getSearchableText(card, searchMode.value)).includes(normalizedQuery)
+      );
+      let correction = null;
+
+      if (normalizedQuery && searchMode.value === "description" && matchingCards.length === 0) {
+        const fuzzyMatches = categoryCards.map((card) => ({
+          card,
+          match: findClosestChinesePhrase(
+            normalizedQuery,
+            normalizeSearchText(card.dataset.originalDescription || "")
+          )
+        })).filter((item) => item.match);
+
+        matchingCards = fuzzyMatches.map((item) => item.card);
+        fuzzyMatches.sort((left, right) =>
+          right.match.queryLength - left.match.queryLength ||
+          left.match.distance - right.match.distance
+        );
+        if (fuzzyMatches.length) {
+          const best = fuzzyMatches[0].match;
+          const correctedQuery = [...normalizedQuery];
+          correctedQuery.splice(best.queryStart, best.queryLength, ...best.candidate);
+          correction = correctedQuery.join("");
+        }
+      }
+
+      searchStatus.hidden = !correction;
+      searchStatus.textContent = correction
+        ? `${translations[currentLanguage].correctedSearch} “${correction}”`
+        : "";
+
+      matchingCards.forEach((card) => {
         const tag = card.querySelector(".tag");
         if (tag) tag.textContent = getCategoryLabel(card.dataset.category);
-        return matchesCategory && matchesSearch;
       });
 
       totalPages = Math.max(1, Math.ceil(matchingCards.length / pageSize));
@@ -1032,6 +1208,11 @@
     });
 
     search.addEventListener("input", () => {
+      currentPage = 1;
+      filterCards();
+    });
+    searchMode.addEventListener("change", () => {
+      localStorage.setItem("webwall-search-mode", searchMode.value);
       currentPage = 1;
       filterCards();
     });

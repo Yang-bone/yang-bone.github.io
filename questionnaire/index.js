@@ -1,5 +1,6 @@
 const listElement = document.querySelector("#questionnaire-list");
 const statusElement = document.querySelector("#list-status");
+let midnightRefreshTimer;
 
 function parseQuestionnaires(contents) {
   const entries = contents
@@ -43,10 +44,7 @@ function getLocalDateString(date) {
 
 function renderQuestionnaires(items, invalidCount) {
   const today = getLocalDateString(new Date());
-  const activeItems = items.filter((item) => {
-    const cookieName = getCompletionCookieName(item);
-    return item.startDate <= today && today <= item.endDate && !hasCompletionCookie(cookieName);
-  });
+  const activeItems = items.filter((item) => item.startDate <= today && today <= item.endDate);
   listElement.replaceChildren(...activeItems.map(createQuestionnaireItem));
 
   if (activeItems.length === 0) {
@@ -64,7 +62,8 @@ function renderQuestionnaires(items, invalidCount) {
 
   const nextMidnight = new Date();
   nextMidnight.setHours(24, 0, 0, 0);
-  window.setTimeout(
+  window.clearTimeout(midnightRefreshTimer);
+  midnightRefreshTimer = window.setTimeout(
     () => renderQuestionnaires(items, invalidCount),
     nextMidnight.getTime() - Date.now(),
   );
@@ -196,3 +195,7 @@ async function loadQuestionnaires() {
 }
 
 loadQuestionnaires();
+window.setInterval(loadQuestionnaires, 5 * 60 * 1000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) loadQuestionnaires();
+});
