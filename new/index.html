@@ -909,10 +909,198 @@
             font-size: 13px;
         }
 
+        .birthday-widget {
+            position: fixed;
+            right: max(20px, env(safe-area-inset-right));
+            bottom: max(20px, env(safe-area-inset-bottom));
+            z-index: 10000;
+        }
+
+        .birthday-toggle {
+            position: relative;
+            display: block;
+            width: 100px;
+            height: 100px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .24);
+            border-radius: 50%;
+            color: #fff;
+            background: linear-gradient(145deg, rgba(237, 130, 177, .94), rgba(151, 105, 220, .96));
+            box-shadow: 0 10px 32px rgba(111, 58, 135, .34);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            cursor: pointer;
+            transition:
+                width 560ms cubic-bezier(.22, 1, .36, 1),
+                height 560ms cubic-bezier(.22, 1, .36, 1),
+                border-radius 560ms cubic-bezier(.22, 1, .36, 1),
+                box-shadow 300ms ease;
+        }
+
+        .birthday-toggle:hover {
+            box-shadow: 0 14px 38px rgba(111, 58, 135, .48);
+        }
+
+        .birthday-toggle:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 4px;
+        }
+
+        .birthday-widget.is-open .birthday-toggle {
+            width: 300px;
+            height: 300px;
+            border-radius: 30px;
+        }
+
+        .birthday-collapsed,
+        .birthday-expanded {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition:
+                opacity 220ms ease,
+                transform 360ms cubic-bezier(.22, 1, .36, 1),
+                visibility 220ms;
+        }
+
+        .birthday-collapsed {
+            gap: 2px;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .birthday-cake-icon {
+            font-size: 29px;
+            line-height: 1.1;
+        }
+
+        .birthday-mini-date {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .birthday-mini-count {
+            max-width: 90px;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        .birthday-expanded {
+            justify-content: flex-start;
+            padding: 18px 22px;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(.92);
+        }
+
+        .birthday-widget.is-open .birthday-collapsed {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(.72);
+        }
+
+        .birthday-widget.is-open .birthday-expanded {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            transition-delay: 140ms, 0ms, 0ms;
+        }
+
+        .birthday-smile {
+            margin: -5px 0 5px;
+            font-size: 48px;
+            line-height: 1.15;
+            filter: drop-shadow(0 3px 8px rgba(76, 35, 83, .25));
+        }
+
+        .birthday-title {
+            margin: 0 0 13px;
+            font-size: 18px;
+            font-weight: 750;
+        }
+
+        .birthday-details {
+            display: grid;
+            gap: 9px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .birthday-detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, .12);
+            font-size: 13px;
+        }
+
+        .birthday-detail-label {
+            opacity: .78;
+        }
+
+        .birthday-detail-value {
+            font-weight: 650;
+            text-align: right;
+        }
+
+        .birthday-close-hint {
+            margin-top: auto;
+            padding-top: 12px;
+            font-size: 11px;
+            opacity: .75;
+        }
+
+        .birthday-cake-rain {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .birthday-falling-cake {
+            position: absolute;
+            top: -50px;
+            left: var(--cake-x);
+            font-size: var(--cake-size);
+            animation: birthday-cake-fall var(--cake-duration) linear forwards;
+            will-change: transform;
+        }
+
+        @keyframes birthday-cake-fall {
+            from {
+                transform: translate3d(0, -5vh, 0) rotate(0deg);
+            }
+
+            to {
+                transform: translate3d(var(--cake-drift), 115vh, 0) rotate(540deg);
+            }
+        }
+
+        @media (max-width: 380px) {
+            .birthday-widget.is-open .birthday-toggle {
+                width: min(300px, calc(100vw - 32px));
+                height: min(300px, calc(100vw - 32px));
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .questionnaire-panel-content,
-            .questionnaire-panel-chevron {
+            .questionnaire-panel-chevron,
+            .birthday-toggle,
+            .birthday-collapsed,
+            .birthday-expanded {
                 transition: none;
+            }
+
+            .birthday-falling-cake {
+                display: none;
             }
         }
 
@@ -1474,6 +1662,159 @@
             </div>
         </div>
     </main>
+    <aside class="birthday-widget" id="birthday-widget" hidden>
+        <button class="birthday-toggle" id="birthday-toggle" type="button" aria-expanded="false"
+            aria-label="打开生日倒计时">
+            <span class="birthday-collapsed" id="birthday-collapsed" aria-hidden="false">
+                <span class="birthday-cake-icon">🎂</span>
+                <span class="birthday-mini-date" id="birthday-mini-date"></span>
+                <span class="birthday-mini-count" id="birthday-mini-count"></span>
+            </span>
+            <span class="birthday-expanded" id="birthday-expanded" aria-hidden="true">
+                <span class="birthday-smile" id="birthday-smile">😀</span>
+                <span class="birthday-title" id="birthday-title">生日倒计时</span>
+                <span class="birthday-details">
+                    <span class="birthday-detail">
+                        <span class="birthday-detail-label">出生日期</span>
+                        <span class="birthday-detail-value">2014年9月22日</span>
+                    </span>
+                    <span class="birthday-detail">
+                        <span class="birthday-detail-label">星座</span>
+                        <span class="birthday-detail-value">处女座</span>
+                    </span>
+                    <span class="birthday-detail">
+                        <span class="birthday-detail-label" id="birthday-count-label">距离生日</span>
+                        <span class="birthday-detail-value" id="birthday-count-value"></span>
+                    </span>
+                </span>
+                <span class="birthday-close-hint">点击卡片外任意位置关闭</span>
+            </span>
+        </button>
+    </aside>
+    <script>
+        (function () {
+            const widget = document.getElementById("birthday-widget");
+            const toggle = document.getElementById("birthday-toggle");
+            const collapsedContent = document.getElementById("birthday-collapsed");
+            const expandedContent = document.getElementById("birthday-expanded");
+            const miniDate = document.getElementById("birthday-mini-date");
+            const miniCount = document.getElementById("birthday-mini-count");
+            const smile = document.getElementById("birthday-smile");
+            const title = document.getElementById("birthday-title");
+            const countLabel = document.getElementById("birthday-count-label");
+            const countValue = document.getElementById("birthday-count-value");
+            let cakeRainStarted = false;
+
+            function getBirthdayStatus() {
+                const now = new Date();
+                const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+                const birthdayThisYear = Date.UTC(now.getFullYear(), 8, 22);
+                let daysUntil = Math.round((birthdayThisYear - today) / 86400000);
+
+                if (daysUntil < -5) {
+                    const birthdayNextYear = Date.UTC(now.getFullYear() + 1, 8, 22);
+                    daysUntil = Math.round((birthdayNextYear - today) / 86400000);
+                }
+
+                return { daysUntil, visible: daysUntil <= 20 && daysUntil >= -5 };
+            }
+
+            function getSmile(daysUntil) {
+                if (daysUntil === 0) return "🥳";
+                if (daysUntil < 0) return "😎";
+                if (daysUntil <= 2) return "🤩";
+                if (daysUntil <= 6) return "😄";
+                if (daysUntil <= 13) return "😊";
+                return "😀";
+            }
+
+            function startCakeRain() {
+                if (cakeRainStarted || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                cakeRainStarted = true;
+
+                const layer = document.createElement("div");
+                layer.className = "birthday-cake-rain";
+                layer.setAttribute("aria-hidden", "true");
+                document.body.appendChild(layer);
+
+                for (let index = 0; index < 18; index++) {
+                    window.setTimeout(function () {
+                        const cake = document.createElement("span");
+                        cake.className = "birthday-falling-cake";
+                        cake.textContent = "🎂";
+                        cake.style.setProperty("--cake-x", `${Math.random() * 100}vw`);
+                        cake.style.setProperty("--cake-size", `${22 + Math.random() * 20}px`);
+                        cake.style.setProperty("--cake-duration", `${5 + Math.random() * 3}s`);
+                        cake.style.setProperty("--cake-drift", `${Math.random() * 180 - 90}px`);
+                        layer.appendChild(cake);
+                        cake.addEventListener("animationend", function () {
+                            cake.remove();
+                        }, { once: true });
+                    }, index * 220);
+                }
+
+                window.setTimeout(function () {
+                    layer.remove();
+                }, 12000);
+            }
+
+            function updateBirthday() {
+                const status = getBirthdayStatus();
+                widget.hidden = !status.visible;
+                if (!status.visible) return;
+
+                const isBirthday = status.daysUntil === 0;
+                const recentlyPassed = status.daysUntil < 0;
+                miniDate.textContent = "09月22日";
+                miniCount.textContent = isBirthday
+                    ? "今天生日！"
+                    : recentlyPassed
+                        ? `生日快乐 · 已过${Math.abs(status.daysUntil)}天`
+                        : `还剩 ${status.daysUntil} 天`;
+                smile.textContent = getSmile(status.daysUntil);
+                title.textContent = isBirthday ? "生日快乐！" : "生日倒计时";
+                countLabel.textContent = recentlyPassed ? "生日已过" : "距离生日";
+                countValue.textContent = isBirthday
+                    ? "就是今天 🎉"
+                    : recentlyPassed
+                        ? `${Math.abs(status.daysUntil)} 天`
+                        : `${status.daysUntil} 天`;
+
+                if (isBirthday) startCakeRain();
+            }
+
+            function setExpanded(expanded) {
+                widget.classList.toggle("is-open", expanded);
+                toggle.setAttribute("aria-expanded", String(expanded));
+                toggle.setAttribute("aria-label", expanded ? "关闭生日信息" : "打开生日倒计时");
+                collapsedContent.setAttribute("aria-hidden", String(expanded));
+                expandedContent.setAttribute("aria-hidden", String(!expanded));
+            }
+
+            toggle.addEventListener("click", function () {
+                if (!widget.classList.contains("is-open")) setExpanded(true);
+            });
+
+            document.addEventListener("click", function (event) {
+                if (!widget.hidden && widget.classList.contains("is-open")
+                    && !widget.contains(event.target)) {
+                    setExpanded(false);
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && widget.classList.contains("is-open")) {
+                    setExpanded(false);
+                }
+            });
+
+            updateBirthday();
+            window.setInterval(updateBirthday, 60000);
+            document.addEventListener("visibilitychange", function () {
+                if (!document.hidden) updateBirthday();
+            });
+        })();
+    </script>
     <script defer
         src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496"
         integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ=="
