@@ -1,0 +1,90 @@
+/* animations.css — 过渡与关键帧
+ * 只负责"动起来"的部分，静态样式在 main.css。 */
+
+/* 录制指示灯 */
+@keyframes recPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.82); }
+}
+
+/* 加载页光带 */
+@keyframes shimmer {
+  0% { background-position: -180% 0; }
+  100% { background-position: 180% 0; }
+}
+.progress-bar-fill {
+  background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
+  background-size: 180% 100%;
+  background-repeat: no-repeat;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* 面板入场 */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.lobby .panel,
+.lobby .btn-bar { animation: riseIn 0.42s ease both; }
+.lobby .panel:nth-of-type(1) { animation-delay: 0.04s; }
+.lobby .panel:nth-of-type(2) { animation-delay: 0.10s; }
+.lobby .panel:nth-of-type(3) { animation-delay: 0.16s; }
+.lobby .panel:nth-of-type(4) { animation-delay: 0.22s; }
+.lobby .panel:nth-of-type(5) { animation-delay: 0.28s; }
+.lobby .panel:nth-of-type(6) { animation-delay: 0.34s; }
+
+/* 球位卡片悬停 */
+.ball-card { transition: box-shadow 0.22s ease, transform 0.22s ease; }
+.ball-card:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgba(18,16,14,0.16), 0 14px 30px rgba(18,16,14,0.14); }
+
+/* 按钮反馈 */
+.btn-start, .btn-action, .btn-ghost, .btn-mini, .hud-btn, .mini-btn {
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+.btn-start:active, .btn-action:active, .btn-ghost:active, .btn-mini:active, .hud-btn:active { transform: translateY(1px) scale(0.99); }
+
+/* 规则/视角卡片选中反馈 */
+.rule, .radio, .check { transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease; }
+
+/* HUD 卡片淡入 */
+@keyframes hudIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.hud-card { animation: hudIn 0.3s ease both; }
+.hud-card:nth-child(2) { animation-delay: 0.06s; }
+.hud-card:nth-child(3) { animation-delay: 0.12s; }
+.hud-card:nth-child(4) { animation-delay: 0.18s; }
+
+/* 结算面板弹出 */
+@keyframes popIn {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.86); }
+  60% { opacity: 1; transform: translateX(-50%) scale(1.03); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+.result-panel { animation: popIn 0.42s cubic-bezier(0.22, 1.2, 0.4, 1) both; }
+
+/* 弹窗 */
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal.show .modal-content { animation: modalIn 0.3s ease both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal.show { animation: fadeIn 0.22s ease both; }
+
+/* 胜利文字呼吸（供结算标题使用） */
+@keyframes glowBreath {
+  0%, 100% { text-shadow: 0 0 8px rgba(212,160,23,0.35); }
+  50% { text-shadow: 0 0 20px rgba(242,201,76,0.75); }
+}
+#result-title { animation: glowBreath 2.2s ease-in-out infinite; }
+
+/* 无障碍：尊重系统"减少动态效果" */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,17 @@
+/* plugin_manager.css — 插件加载相关样式
+ * 加载进度条主体在 css/main.css，这里补充插件状态标记。 */
+
+.plugin-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  border: 1px solid rgba(18, 16, 14, 0.2);
+  background: #f4e8cd;
+  color: #4a4034;
+}
+.plugin-badge.error {
+  background: #fde3e0;
+  border-color: #c0392b;
+  color: #c0392b;
+}

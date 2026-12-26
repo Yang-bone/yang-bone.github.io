@@ -191,6 +191,56 @@
             --default-flat-active: #b3b3b3bf
         }
 
+        .bg-toggle {
+            position: fixed;
+            top: 24px;
+            right: 80px;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+        .bg-toggle:hover { transform: rotate(180deg); }
+        .bg-toggle:active { transform: scale(0.9); }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 10;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+        .footer a:hover { color: #ff8e53; }
+
+        .footer-sep { color: rgba(255, 255, 255, 0.2); }
+
         :root {
             --radius-sm: .25rem;
             --radius-md: .5rem;
@@ -671,7 +721,8 @@
             display: flex
         }
 
-        .background-image {
+        .background-image,
+        .background-image-next {
             z-index: 0;
             background-image: url(https://api.yppp.net/api.php);
             background-position: 50%;
@@ -682,6 +733,15 @@
             position: fixed;
             top: 0;
             left: 0
+        }
+
+        .background-image-next {
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .background-image-next.visible {
+            opacity: 1;
         }
 
         .background-overlay {
@@ -907,6 +967,35 @@
             padding: 0 14px 14px;
             color: var(--text-secondary) !important;
             font-size: 13px;
+        }
+
+        .questionnaire-panel.is-empty {
+            border-style: dashed;
+            background: transparent;
+        }
+
+        .questionnaire-panel.is-empty .questionnaire-panel-toggle,
+        .questionnaire-panel.is-empty .questionnaire-panel-list {
+            display: none;
+        }
+
+        .questionnaire-panel.is-empty .questionnaire-panel-content {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+
+        .questionnaire-panel.is-empty .questionnaire-panel-content-inner {
+            overflow: visible;
+        }
+
+        .questionnaire-panel.is-empty .questionnaire-panel-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 76px;
+            padding: 16px;
+            text-align: center;
+            line-height: 1.6;
         }
 
         .birthday-widget {
@@ -1162,7 +1251,9 @@
 
 <body>
     <div class="background-image"></div>
+    <div class="background-image-next"></div>
     <div class="background-overlay"></div>
+    <button class="bg-toggle" onclick="changeBg()" title="换张背景">🔄</button>
     <button id="theme-toggle" class="theme-toggle" aria-label="切换主题">
         <span class="icon-sun">☀️</span>
         <span class="icon-moon">🌙</span>
@@ -1302,6 +1393,12 @@
                                         <tr>
                                             <td>🏠 个人主页(旧版)</td>
                                             <td>
+                                                <a href="https://yang-bone.github.io/old">yang-bone.github.io/old</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>🏠 个人主页介绍</td>
+                                            <td>
                                                 <a href="https://yang-bone.github.io">yang-bone.github.io</a>
                                             </td>
                                         </tr>
@@ -1373,6 +1470,9 @@
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="footer">
+                    <span style="font-size: 11px;">@Yang-bone</span>
                 </div>
                 <script type="module">
                     (function () {
@@ -1461,6 +1561,7 @@
                                 ? `${activeItems.length} 份可填写`
                                 : "暂无可填写";
                             list.replaceChildren();
+                            panel.classList.toggle("is-empty", activeItems.length === 0);
 
                             if (!activeItems.length) {
                                 status.textContent = completedItems.length
@@ -1833,4 +1934,45 @@
             localStorage.setItem(`theme`, e ? `light` : `dark`)
         }
         );
+</script>
+<script>
+    // 随机一句话梗
+    const memes = [
+        '别看了，bug 是 feature 🐛',
+        '今天也是元气满满的搬砖人 🧱',
+        '键盘敲烂，月薪过万 💰',
+        '代码写得好，饭吃得饱 🍚',
+        '前端天花板，后端拦路虎 🐯',
+        '不会吧不会吧，不会有人还没点收藏吧 🤡',
+        '我写代码就两个字：优雅 😎',
+    ];
+    // 每次加载随机选一个梗显示在控制台
+    console.log('%c' + memes[Math.floor(Math.random() * memes.length)], 'font-size:16px;color:#ff6b6b;');
+    // 换背景
+    function changeBg() {
+        const button = document.querySelector('.bg-toggle');
+        if (button.disabled) return;
+        button.disabled = true;
+        const timestamp = Date.now();
+        const newBg = `https://api.yppp.net/api.php?t=${timestamp}`;
+        const img = new Image();
+        img.onload = function() {
+            const background = document.querySelector('.background-image');
+            const nextBackground = document.querySelector('.background-image-next');
+            nextBackground.style.backgroundImage = `url('${newBg}')`;
+            nextBackground.addEventListener('transitionend', function finishFade(event) {
+                if (event.target !== nextBackground || event.propertyName !== 'opacity') return;
+                background.style.backgroundImage = `url('${newBg}')`;
+                nextBackground.classList.remove('visible');
+                button.disabled = false;
+            }, { once: true });
+            requestAnimationFrame(() => nextBackground.classList.add('visible'));
+        };
+        img.onerror = function() {
+            setTimeout(() => {
+                button.disabled = false;
+            }, 2000);
+        };
+        img.src = newBg;
+    }
 </script>

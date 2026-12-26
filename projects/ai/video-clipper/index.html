@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#161719">
+    <title>帧间 Studio · 视频编辑器</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #161719;
+            --panel: #202125;
+            --panel-deep: #1b1c1f;
+            --line: #33343a;
+            --muted: #92939b;
+            --text: #f1f1f3;
+            --accent: #c3f56a;
+            --accent-dark: #202817;
+            --video: #6886e8;
+            --audio: #29b89a;
+            --text-track: #d78a42;
+        }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; }
+        body {
+            margin: 0;
+            min-width: 760px;
+            min-height: 600px;
+            overflow: hidden;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
+            font-size: 13px;
+        }
+        button, input, textarea { font: inherit; }
+        button { color: inherit; }
+        button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        .app { display: flex; flex-direction: column; width: 100%; height: 100%; }
+        .topbar {
+            height: 56px;
+            flex: 0 0 56px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 0 18px;
+            border-bottom: 1px solid var(--line);
+            background: #1b1c1f;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+        .brand-icon {
+            width: 30px; height: 30px; display: grid; place-items: center;
+            border-radius: 9px; background: var(--accent); color: #17200c; font-weight: 900;
+        }
+        .brand strong { font-size: 13px; letter-spacing: .03em; }
+        .brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; }
+        .project-name {
+            width: min(250px, 30vw); padding: 7px 10px; border: 1px solid transparent;
+            border-radius: 7px; background: transparent; color: #dedee2; font-size: 12px;
+        }
+        .project-name:hover, .project-name:focus { border-color: var(--line); background: #242529; }
+        .top-spacer { flex: 1; }
+        .save-state { color: #92939b; font-size: 11px; }
+        .top-button, .tool-button, .icon-button {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            border: 1px solid var(--line); border-radius: 8px; background: #26272b;
+            cursor: pointer; transition: background .15s, border-color .15s, transform .15s;
+        }
+        .top-button { height: 34px; padding: 0 12px; font-size: 11px; }
+        .top-button:hover:not(:disabled), .tool-button:hover:not(:disabled), .icon-button:hover:not(:disabled) {
+            border-color: #5a5b63; background: #303137;
+        }
+        .top-button.primary { border-color: var(--accent); background: var(--accent); color: #1b210f; font-weight: 750; }
+        .top-button.primary:hover:not(:disabled) { background: #d5ff88; }
+        button:disabled { cursor: not-allowed !important; opacity: .45; }
+
+        .workspace {
+            min-height: 280px; flex: 1; display: grid;
+            grid-template-columns: 220px minmax(280px, 1fr) 245px; gap: 7px;
+            padding: 8px 8px 7px;
+        }
+        .panel { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+        .panel-heading {
+            height: 42px; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 13px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 700;
+        }
+        .panel-heading .subtle { color: var(--muted); font-size: 10px; font-weight: 400; }
+        .media-panel { display: flex; flex-direction: column; }
+        .media-toolbar { display: flex; gap: 6px; padding: 10px; }
+        .tool-button { height: 31px; padding: 0 9px; color: #c6c6cc; font-size: 10px; }
+        .tool-button.accent { border-color: #4a5a32; background: #2b3421; color: var(--accent); }
+        .media-list { min-height: 0; flex: 1; overflow: auto; padding: 2px 8px 10px; }
+        .empty-media { padding: 32px 13px; color: var(--muted); text-align: center; font-size: 11px; line-height: 1.7; }
+        .media-item {
+            display: flex; align-items: center; gap: 9px; margin-bottom: 5px; padding: 8px;
+            border: 1px solid transparent; border-radius: 8px; background: #26272b; cursor: grab;
+        }
+        .media-item:hover, .media-item.selected { border-color: #59604a; background: #2a2d25; }
+        .media-icon {
+            width: 35px; height: 31px; flex: 0 0 35px; display: grid; place-items: center;
+            border-radius: 5px; background: #373840; color: #c9c9cf; font-size: 11px; font-weight: 700;
+        }
+        .media-icon.video { background: #2d3858; color: #a9bbff; }
+        .media-icon.audio { background: #20463f; color: #7de4cd; }
+        .media-icon.image { background: #51402d; color: #f4c38d; }
+        .media-info { min-width: 0; flex: 1; }
+        .media-info strong { display: block; overflow: hidden; color: #e2e2e6; font-size: 10px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+        .media-info small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+        .media-add {
+            width: 23px; height: 23px; flex: 0 0 23px; border: 1px solid #44454c;
+            border-radius: 6px; background: #303137; color: #d9d9df; cursor: pointer;
+        }
+        .media-add:hover { border-color: var(--accent); color: var(--accent); }
+
+        .viewer-panel { display: flex; flex-direction: column; }
+        .viewer-title { min-width: 0; overflow: hidden; color: #9c9da4; font-size: 10px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+        .viewer-stage {
+            min-height: 0; flex: 1; position: relative; display: grid; place-items: center;
+            overflow: hidden; background:
+                radial-gradient(ellipse at center, #27282d 0, #18191c 68%);
+        }
+        .preview-media {
+            display: none; max-width: 92%; max-height: 90%; object-fit: contain;
+            box-shadow: 0 10px 38px #0008;
+        }
+        #previewVideo.active, #previewImage.active { display: block; }
+        #previewVideo { width: 92%; height: 90%; }
+        .preview-empty { max-width: 280px; padding: 20px; color: #85868e; text-align: center; line-height: 1.7; font-size: 11px; }
+        .preview-empty .play-symbol { margin-bottom: 10px; color: #6a6b73; font-size: 33px; }
+        .preview-text {
+            position: absolute; z-index: 3; left: 50%; top: 18%; max-width: 80%;
+            transform: translateX(-50%); color: white; font-size: 30px; font-weight: 800;
+            text-align: center; text-shadow: 0 2px 10px #000, 1px 2px 3px #000;
+            pointer-events: none; white-space: pre-wrap;
+        }
+        .viewer-controls {
+            height: 44px; flex: 0 0 44px; display: flex; align-items: center; justify-content: center;
+            gap: 12px; border-top: 1px solid var(--line); background: #202125;
+        }
+        .icon-button { width: 27px; height: 27px; border-radius: 7px; font-size: 11px; }
+        .icon-button.play { width: 34px; height: 30px; border-color: #647d39; background: #303a23; color: var(--accent); }
+        .timecode { min-width: 92px; color: #d4d4d9; text-align: center; font-family: Consolas, monospace; font-size: 11px; }
+
+        .inspector { display: flex; flex-direction: column; }
+        .inspector-content { overflow: auto; padding: 13px; }
+        .inspector-empty { padding: 35px 9px; color: var(--muted); text-align: center; line-height: 1.8; font-size: 11px; }
+        .selected-title { margin: 0 0 15px; overflow: hidden; color: #e4e4e8; font-size: 11px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+        .field { margin: 13px 0; }
+        .field label { display: block; margin-bottom: 6px; color: #a2a3aa; font-size: 10px; }
+        .field input, .field textarea {
+            width: 100%; padding: 8px; border: 1px solid #3b3c42; border-radius: 7px;
+            background: #191a1d; color: #ededf0; font-size: 11px;
+        }
+        .field textarea { min-height: 75px; resize: vertical; line-height: 1.5; }
+        .field-hint { margin-top: 5px; color: #777880; font-size: 9px; }
+        .inspector-actions { display: flex; gap: 6px; margin-top: 17px; }
+        .inspector-actions .tool-button { flex: 1; }
+        .danger { color: #ff9a91 !important; }
+        .export-hint { margin-top: 16px; padding: 10px; border-radius: 8px; background: #292a2e; color: #92939b; font-size: 9px; line-height: 1.6; }
+
+        .timeline-panel {
+            height: 270px; flex: 0 0 270px; display: flex; flex-direction: column;
+            margin: 0 8px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
+        }
+        .timeline-toolbar {
+            height: 43px; flex: 0 0 43px; display: flex; align-items: center; gap: 6px;
+            padding: 0 10px; border-bottom: 1px solid var(--line);
+        }
+        .timeline-toolbar strong { margin-right: 7px; font-size: 11px; }
+        .timeline-toolbar .tool-button { height: 27px; padding: 0 8px; }
+        .toolbar-spacer { flex: 1; }
+        .zoom-control { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 10px; }
+        .zoom-control input { width: 85px; accent-color: var(--accent); }
+        .timeline-scroll { min-height: 0; flex: 1; overflow: auto; }
+        .timeline-content { position: relative; min-width: 100%; padding-bottom: 10px; }
+        .ruler {
+            position: sticky; top: 0; z-index: 4; height: 27px; border-bottom: 1px solid #3b3c42;
+            background: #202125;
+        }
+        .ruler-tick { position: absolute; bottom: 0; height: 9px; border-left: 1px solid #55565d; color: #92939b; font: 9px Consolas, monospace; }
+        .track-row { position: relative; min-height: 47px; display: flex; border-bottom: 1px solid #2e2f34; }
+        .track-label {
+            position: sticky; left: 0; z-index: 3; width: 114px; flex: 0 0 114px;
+            display: flex; align-items: center; gap: 7px; padding: 0 10px;
+            border-right: 1px solid #3b3c42; background: #222327; color: #b7b7be; font-size: 9px;
+        }
+        .track-label .track-mark { width: 6px; height: 6px; border-radius: 2px; background: var(--video); }
+        .track-label.audio .track-mark { background: var(--audio); }
+        .track-label.text-track .track-mark { background: var(--text-track); }
+        .track-lane { position: relative; min-height: 47px; flex: 1; }
+        .clip {
+            position: absolute; top: 5px; height: 36px; min-width: 25px; overflow: hidden;
+            display: flex; align-items: center; padding: 0 8px; border: 1px solid #8298ed;
+            border-radius: 6px; background: linear-gradient(110deg, #485fa9, #38477d);
+            color: #f3f4ff; cursor: grab; user-select: none;
+        }
+        .clip.audio { border-color: #52cbb2; background: linear-gradient(110deg, #247f6e, #1d5e53); }
+        .clip.text { border-color: #e8a65e; background: linear-gradient(110deg, #9a5d27, #70421f); }
+        .clip.selected { box-shadow: 0 0 0 2px var(--accent); }
+        .clip-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; }
+        .clip-length { position: absolute; right: 5px; bottom: 3px; color: #ffffffa8; font: 8px Consolas, monospace; }
+        .playhead {
+            position: absolute; z-index: 5; top: 0; bottom: 0; width: 1px; background: #ff6a63;
+            pointer-events: none;
+        }
+        .playhead::before {
+            position: absolute; top: 0; left: -4px; width: 9px; height: 9px;
+            border-radius: 2px 2px 5px 5px; background: #ff6a63; content: "";
+        }
+        .timeline-status { min-height: 18px; padding: 2px 11px 4px; color: #91929a; font-size: 9px; }
+        .file-input { display: none; }
+        .toast {
+            position: fixed; right: 16px; bottom: 16px; z-index: 20; max-width: 360px;
+            padding: 11px 14px; border: 1px solid #4a4b51; border-radius: 9px;
+            background: #292a2e; color: #f2f2f3; font-size: 11px; box-shadow: 0 8px 28px #0007;
+        }
+        .toast.error { border-color: #a04b45; color: #ffb1a9; }
+        .toast.success { border-color: #657f3f; color: var(--accent); }
+        @media (max-width: 1020px) {
+            .workspace { grid-template-columns: 190px minmax(250px, 1fr) 220px; }
+        }
+        @media (max-height: 720px) {
+            .timeline-panel { height: 230px; flex-basis: 230px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">帧</div>
+            <div><strong>帧间 Studio</strong><small>WEB VIDEO EDITOR</small></div>
+        </div>
+        <input class="project-name" id="projectName" aria-label="项目名称" value="未命名项目">
+        <span class="save-state" id="saveState">所有素材仅在本地处理</span>
+        <div class="top-spacer"></div>
+        <button class="top-button" id="backButton" type="button">← 返回项目页</button>
+        <button class="top-button primary" id="exportButton" type="button">导出视频</button>
+    </header>
+
+    <main class="workspace">
+        <section class="panel media-panel" aria-label="素材库">
+            <div class="panel-heading"><span>素材库</span><span class="subtle" id="mediaCount">0 个素材</span></div>
+            <div class="media-toolbar">
+                <button class="tool-button accent" id="importButton" type="button">＋ 导入素材</button>
+                <button class="tool-button" id="addTitleButton" type="button">T 添加文字</button>
+            </div>
+            <div class="media-list" id="mediaList">
+                <div class="empty-media">导入视频、图片或音频<br>拖动素材到下方时间轴<br>开始你的创作</div>
+            </div>
+        </section>
+
+        <section class="panel viewer-panel" aria-label="预览窗口">
+            <div class="panel-heading">
+                <span>预览</span>
+                <span class="viewer-title" id="viewerTitle">空白画布</span>
+            </div>
+            <div class="viewer-stage" id="viewerStage">
+                <div class="preview-empty" id="previewEmpty">
+                    <div class="play-symbol">▶</div>
+                    导入素材并添加到时间轴<br>视频画面将在这里预览
+                </div>
+                <video class="preview-media" id="previewVideo" playsinline></video>
+                <img class="preview-media" id="previewImage" alt="当前画面预览">
+                <div class="preview-text" id="previewText"></div>
+            </div>
+            <div class="viewer-controls">
+                <button class="icon-button" id="prevFrameButton" type="button" aria-label="后退一秒">−1s</button>
+                <button class="icon-button play" id="playButton" type="button" aria-label="播放">▶</button>
+                <button class="icon-button" id="nextFrameButton" type="button" aria-label="前进一秒">+1s</button>
+                <span class="timecode" id="currentTime">00:00.0 / 00:00.0</span>
+            </div>
+        </section>
+
+        <aside class="panel inspector" aria-label="属性面板">
+            <div class="panel-heading"><span>属性</span><span class="subtle" id="inspectorType">未选择</span></div>
+            <div class="inspector-content" id="inspectorContent">
+                <div class="inspector-empty">选择时间轴中的片段<br>查看和调整片段属性</div>
+            </div>
+        </aside>
+    </main>
+
+    <section class="timeline-panel" aria-label="多轨时间轴">
+        <div class="timeline-toolbar">
+            <strong>时间轴</strong>
+            <button class="tool-button" id="splitButton" type="button" disabled>✂ 分割</button>
+            <button class="tool-button" id="deleteButton" type="button" disabled>⌫ 删除</button>
+            <span class="toolbar-spacer"></span>
+            <label class="zoom-control">缩放 <input id="zoomInput" type="range" min="25" max="120" value="60"><span id="zoomValue">60%</span></label>
+        </div>
+        <div class="timeline-scroll" id="timelineScroll">
+            <div class="timeline-content" id="timelineContent">
+                <div class="ruler" id="ruler"></div>
+                <div class="track-row">
+                    <div class="track-label"><span class="track-mark"></span>视频 / 图片</div>
+                    <div class="track-lane" id="visualLane" data-track="visual"></div>
+                </div>
+                <div class="track-row">
+                    <div class="track-label audio"><span class="track-mark"></span>音频</div>
+                    <div class="track-lane" id="audioLane" data-track="audio"></div>
+                </div>
+                <div class="track-row">
+                    <div class="track-label text-track"><span class="track-mark"></span>文字</div>
+                    <div class="track-lane" id="textLane" data-track="text"></div>
+                </div>
+                <div class="playhead" id="playhead"></div>
+            </div>
+        </div>
+        <div class="timeline-status" id="timelineStatus" role="status" aria-live="polite">导入素材后，点击素材卡片上的「＋」或拖入对应轨道。</div>
+    </section>
+</div>
+<input class="file-input" id="fileInput" type="file" accept="video/*,audio/*,image/*" multiple>
+<canvas id="renderCanvas" width="1280" height="720" hidden></canvas>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+    const $ = (selector) => document.querySelector(selector);
+    const fileInput = $("#fileInput");
+    const mediaList = $("#mediaList");
+    const video = $("#previewVideo");
+    const image = $("#previewImage");
+    const textOverlay = $("#previewText");
+    const renderCanvas = $("#renderCanvas");
+    const renderContext = renderCanvas.getContext("2d");
+    const assets = [];
+    let clips = [];
+    let selectedClipId = null;
+    let selectedAssetId = null;
+    let nextId = 1;
+    let pixelsPerSecond = 60;
+    let playhead = 0;
+    let isPlaying = false;
+    let lastTick = 0;
+    let activeVisualId = null;
+    let activeAudioId = null;
+    let audioContext = null;
+    let videoAudioNode = null;
+    let audioAudioNode = null;
+    let recorder = null;
+    let recordingDestination = null;
+    let exportStream = null;
+    let recordingChunks = [];
+    let isExporting = false;
+    let toastTimer = 0;
+
+    function fmtTime(value) {
+        const time = Math.max(0, Number(value) || 0);
+        const minutes = Math.floor(time / 60);
+        const seconds = Math.floor(time % 60);
+        const tenth = Math.floor((time % 1) * 10);
+        return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.${tenth}`;
+    }
+
+    function notify(message, type) {
+        const toast = $("#toast");
+        toast.textContent = message;
+        toast.className = `toast${type ? ` ${type}` : ""}`;
+        toast.hidden = false;
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => { toast.hidden = true; }, 3600);
+    }
+
+    function setTimelineMessage(message) {
+        $("#timelineStatus").textContent = message;
+    }
+
+    function getTrack(clipsOrType, type) {
+        const source = Array.isArray(clipsOrType) ? clipsOrType : clips;
+        const trackType = Array.isArray(clipsOrType) ? type : clipsOrType;
+        return source.filter((clip) => clip.type === trackType || (trackType === "visual" && (clip.type === "video" || clip.type === "image")));
+    }
+
+    function getClip(id) { return clips.find((clip) => clip.id === id); }
+    function getAsset(id) { return assets.find((asset) => asset.id === id); }
+    function totalDuration() { return Math.max(0, ...clips.map((clip) => clip.start + clip.duration)); }
+
+    function mediaType(file) {
+        if (file.type.startsWith("video/")) return "video";
+        if (file.type.startsWith("audio/")) return "audio";
+        if (file.type.startsWith("image/")) return "image";
+        return "";
+    }
+
+    function probeDuration(asset) {
+        if (asset.type === "image") {
+            const probe = new Image();
+            probe.onload = () => { asset.duration = 5; asset.ready = true; renderMedia(); };
+            probe.onerror = () => { asset.error = "图片无法读取"; renderMedia(); };
+            probe.src = asset.url;
+            return;
+        }
+        const probe = document.createElement(asset.type === "audio" ? "audio" : "video");
+        probe.preload = "metadata";
+        probe.onloadedmetadata = () => {
+            asset.duration = probe.duration;
+            asset.ready = Number.isFinite(asset.duration) && asset.duration > 0;
+            if (!asset.ready) asset.error = "无法读取时长";
+            probe.removeAttribute("src");
+            probe.load();
+            renderMedia();
+        };
+        probe.onerror = () => { asset.error = "浏览器无法解码此格式"; renderMedia(); };
+        probe.src = asset.url;
+    }
+
+    function importFiles(files) {
+        Array.from(files).forEach((file) => {
+            const type = mediaType(file);
+            if (!type) {
+                notify(`不支持的素材类型：${file.name}`, "error");
+                return;
+            }
+            const asset = {
+                id: nextId++, file, type, name: file.name,
+                url: URL.createObjectURL(file), duration: 0, ready: false, error: ""
+            };
+            assets.push(asset);
+            probeDuration(asset);
+        });
+        renderMedia();
+    }
+
+    function typeLabel(type) {
+        return type === "video" ? "视频" : type === "audio" ? "音频" : "图片";
+    }
+
+    function renderMedia() {
+        $("#mediaCount").textContent = `${assets.length} 个素材`;
+        if (!assets.length) {
+            mediaList.innerHTML = '<div class="empty-media">导入视频、图片或音频<br>拖动素材到下方时间轴<br>开始你的创作</div>';
+            return;
+        }
+        mediaList.replaceChildren();
+        assets.forEach((asset) => {
+            const item = document.createElement("div");
+            item.className = `media-item${selectedAssetId === asset.id ? " selected" : ""}`;
+            item.draggable = asset.ready;
+            item.dataset.assetId = String(asset.id);
+            const icon = document.createElement("div");
+            icon.className = `media-icon ${asset.type}`;
+            icon.textContent = asset.type === "video" ? "▶" : asset.type === "audio" ? "♫" : "▧";
+            const info = document.createElement("div");
+            info.className = "media-info";
+            const name = document.createElement("strong");
+            name.textContent = asset.name;
+            const detail = document.createElement("small");
+            detail.textContent = asset.error || (asset.ready ? `${typeLabel(asset.type)} · ${asset.type === "image" ? "静态图片" : fmtTime(asset.duration)}` : "正在读取…");
+            const add = document.createElement("button");
+            add.className = "media-add";
+            add.type = "button";
+            add.textContent = "+";
+            add.disabled = !asset.ready;
+            add.title = "添加到时间轴";
+            add.addEventListener("click", (event) => {
+                event.stopPropagation();
+                addAssetToTimeline(asset);
+            });
+            info.append(name, detail);
+            item.append(icon, info, add);
+            item.addEventListener("click", () => {
+                selectedAssetId = asset.id;
+                renderMedia();
+                setTimelineMessage(`${asset.name}${asset.error ? ` · ${asset.error}` : " · 点击「＋」添加到时间轴"}`);
+            });
+            item.addEventListener("dragstart", (event) => {
+                event.dataTransfer.setData("application/x-framecut-asset", String(asset.id));
+                event.dataTransfer.effectAllowed = "copy";
+            });
+            mediaList.append(item);
+        });
+    }
+
+    function nextTrackStart(type) {
+        return Math.max(0, ...getTrack(type).map((clip) => clip.start + clip.duration));
+    }
+
+    function addAssetToTimeline(asset, requestedType) {
+        if (!asset || !asset.ready) return;
+        const type = requestedType || asset.type;
+        const clip = {
+            id: nextId++, assetId: asset.id, type, name: asset.name,
+            start: nextTrackStart(type === "video" || type === "image" ? "visual" : type),
+            duration: asset.duration, sourceIn: 0, text: ""
+        };
+        clips.push(clip);
+        selectedClipId = clip.id;
+        selectedAssetId = asset.id;
+        renderAll();
+        setTimelineMessage(`已将 ${asset.name} 添加到${type === "audio" ? "音频" : "视频"}轨道。`);
+    }
+
+    function addTextClip() {
+        const clip = {
+            id: nextId++, type: "text", name: "文字标题", text: "双击编辑标题",
+            start: playhead, duration: 3, sourceIn: 0
+        };
+        clips.push(clip);
+        selectedClipId = clip.id;
+        renderAll();
+        setTimelineMessage("已添加文字片段，可在右侧属性中编辑内容和时间。");
+    }
+
+    function renderAll() {
+        renderMedia();
+        renderTimeline();
+        renderInspector();
+        updateSelectionButtons();
+        updateTimeDisplay();
+        renderAtTime(playhead);
+    }
+
+    function renderTimeline() {
+        const duration = Math.max(totalDuration(), 10);
+        const contentWidth = Math.max($("#timelineScroll").clientWidth - 2, 140 + duration * pixelsPerSecond);
+        const content = $("#timelineContent");
+        content.style.width = `${contentWidth}px`;
+        const timelineStart = 114;
+        $("#ruler").replaceChildren();
+        $("#ruler").style.marginLeft = `${timelineStart}px`;
+        $("#ruler").style.width = `${contentWidth - timelineStart}px`;
+        const interval = duration > 90 ? 15 : duration > 35 ? 10 : 5;
+        for (let second = 0; second <= duration; second += interval) {
+            const tick = document.createElement("span");
+            tick.className = "ruler-tick";
+            tick.style.left = `${second * pixelsPerSecond}px`;
+            tick.style.paddingLeft = "4px";
+            tick.textContent = fmtTime(second).slice(0, 5);
+            $("#ruler").append(tick);
+        }
+        const lanes = { visual: $("#visualLane"), audio: $("#audioLane"), text: $("#textLane") };
+        Object.values(lanes).forEach((lane) => {
+            lane.replaceChildren();
+            lane.style.minWidth = `${contentWidth - timelineStart}px`;
+            lane.ondragover = (event) => { event.preventDefault(); };
+            lane.ondrop = (event) => {
+                event.preventDefault();
+                const assetId = Number(event.dataTransfer.getData("application/x-framecut-asset"));
+                const asset = getAsset(assetId);
+                const targetTrack = event.currentTarget.dataset.track;
+                if (asset && targetTrack === "visual" && (asset.type === "video" || asset.type === "image")) addAssetToTimeline(asset);
+                if (asset && targetTrack === "audio" && asset.type === "audio") addAssetToTimeline(asset);
+            };
+        });
+        getTrack("visual").forEach((clip) => addClipElement(clip, lanes.visual, "video"));
+        getTrack("audio").forEach((clip) => addClipElement(clip, lanes.audio, "audio"));
+        getTrack("text").forEach((clip) => addClipElement(clip, lanes.text, "text"));
+        const playheadPosition = timelineStart + playhead * pixelsPerSecond;
+        $("#playhead").style.left = `${playheadPosition}px`;
+        $("#playhead").style.top = "0";
+        $("#playhead").style.bottom = "0";
+        content.style.minHeight = "168px";
+    }
+
+    function addClipElement(clip, lane, className) {
+        const element = document.createElement("div");
+        element.className = `clip ${className}${selectedClipId === clip.id ? " selected" : ""}`;
+        element.style.left = `${clip.start * pixelsPerSecond}px`;
+        element.style.width = `${Math.max(28, clip.duration * pixelsPerSecond)}px`;
+        element.draggable = true;
+        element.dataset.clipId = String(clip.id);
+        const label = document.createElement("span");
+        label.className = "clip-label";
+        label.textContent = clip.type === "text" ? clip.text || "文字标题" : clip.name;
+        const length = document.createElement("span");
+        length.className = "clip-length";
+        length.textContent = fmtTime(clip.duration);
+        element.append(label, length);
+        element.addEventListener("click", (event) => {
+            event.stopPropagation();
+            selectedClipId = clip.id;
+            const bounds = $("#timelineContent").getBoundingClientRect();
+            const clickedTime = (event.clientX - bounds.left - 114) / pixelsPerSecond;
+            playhead = Math.max(clip.start, Math.min(clickedTime, clip.start + clip.duration));
+            renderAll();
+        });
+        element.addEventListener("dblclick", () => {
+            selectedClipId = clip.id;
+            if (clip.type === "text") {
+                renderInspector();
+                $("#clipText")?.focus();
+            } else {
+                playhead = clip.start;
+                renderAll();
+            }
+        });
+        element.addEventListener("dragstart", (event) => {
+            event.dataTransfer.setData("application/x-framecut-clip", String(clip.id));
+            event.dataTransfer.effectAllowed = "move";
+        });
+        element.addEventListener("dragover", (event) => event.preventDefault());
+        element.addEventListener("drop", (event) => {
+            event.preventDefault();
+            const draggedId = Number(event.dataTransfer.getData("application/x-framecut-clip"));
+            const dragged = getClip(draggedId);
+            const target = getClip(clip.id);
+            const draggedTrack = dragged && (dragged.type === "video" || dragged.type === "image" ? "visual" : dragged.type);
+            const targetTrack = target && (target.type === "video" || target.type === "image" ? "visual" : target.type);
+            if (!dragged || !target || draggedTrack !== targetTrack) return;
+            reorderClips(dragged, target);
+        });
+        lane.append(element);
+    }
+
+    function reorderClips(dragged, target) {
+        const track = getTrack(dragged.type === "video" || dragged.type === "image" ? "visual" : dragged.type);
+        const ordered = track.sort((a, b) => a.start - b.start);
+        const from = ordered.findIndex((clip) => clip.id === dragged.id);
+        const to = ordered.findIndex((clip) => clip.id === target.id);
+        if (from < 0 || to < 0 || from === to) return;
+        ordered.splice(to, 0, ordered.splice(from, 1)[0]);
+        let start = 0;
+        ordered.forEach((clip) => { clip.start = start; start += clip.duration; });
+        selectedClipId = dragged.id;
+        renderAll();
+    }
+
+    function renderInspector() {
+        const panel = $("#inspectorContent");
+        const clip = getClip(selectedClipId);
+        $("#inspectorType").textContent = clip ? typeLabel(clip.type) : "未选择";
+        if (!clip) {
+            panel.innerHTML = '<div class="inspector-empty">选择时间轴中的片段<br>查看和调整片段属性</div>';
+            return;
+        }
+        panel.replaceChildren();
+        const title = document.createElement("h3");
+        title.className = "selected-title";
+        title.textContent = clip.type === "text" ? "文字片段" : clip.name;
+        panel.append(title);
+        if (clip.type === "text") {
+            const textField = document.createElement("div");
+            textField.className = "field";
+            const textLabel = document.createElement("label");
+            textLabel.htmlFor = "clipText";
+            textLabel.textContent = "标题内容";
+            const textarea = document.createElement("textarea");
+            textarea.id = "clipText";
+            textarea.value = clip.text;
+            textarea.addEventListener("input", () => {
+                clip.text = textarea.value;
+                title.textContent = clip.text || "文字片段";
+                renderTimeline();
+                renderAtTime(playhead);
+            });
+            textField.append(textLabel, textarea);
+            panel.append(textField);
+        }
+        panel.append(
+            createNumberField("开始时间（秒）", clip.start, 0, (value) => {
+                clip.start = Math.max(0, value);
+                renderAll();
+            }),
+            createNumberField("片段时长（秒）", clip.duration, 0.1, (value) => {
+                clip.duration = Math.max(0.1, value);
+                renderAll();
+            })
+        );
+        if (clip.type === "video" || clip.type === "audio") {
+            panel.append(createNumberField("素材入点（秒）", clip.sourceIn, 0, (value) => {
+                const asset = getAsset(clip.assetId);
+                clip.sourceIn = Math.max(0, Math.min(value, Math.max(0, asset.duration - clip.duration)));
+                renderAll();
+            }));
+        }
+        const hint = document.createElement("div");
+        hint.className = "field-hint";
+        hint.textContent = clip.type === "text" ? "文字会叠加显示在视频画面上。" : "可以通过分割按钮将片段切成两段。";
+        panel.append(hint);
+        const actions = document.createElement("div");
+        actions.className = "inspector-actions";
+        const split = document.createElement("button");
+        split.className = "tool-button";
+        split.type = "button";
+        split.textContent = "✂ 分割";
+        split.addEventListener("click", splitSelectedClip);
+        const remove = document.createElement("button");
+        remove.className = "tool-button danger";
+        remove.type = "button";
+        remove.textContent = "⌫ 删除片段";
+        remove.addEventListener("click", deleteSelectedClip);
+        actions.append(split, remove);
+        panel.append(actions);
+        if (isExporting) panel.querySelectorAll("button, input, textarea").forEach((control) => { control.disabled = true; });
+        const exportHint = document.createElement("div");
+        exportHint.className = "export-hint";
+        exportHint.textContent = "导出为 WebM 视频。视频与音频会按时间轴实时合成；导出耗时约等于片段总时长。";
+        panel.append(exportHint);
+    }
+
+    function createNumberField(labelText, value, min, onChange) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "field";
+        const label = document.createElement("label");
+        label.textContent = labelText;
+        const input = document.createElement("input");
+        input.type = "number";
+        input.min = String(min);
+        input.step = "0.1";
+        input.value = Number(value).toFixed(1);
+        input.addEventListener("change", () => {
+            const number = Number(input.value);
+            if (Number.isFinite(number)) onChange(number);
+        });
+        wrapper.append(label, input);
+        return wrapper;
+    }
+
+    function updateSelectionButtons() {
+        const selected = Boolean(getClip(selectedClipId));
+        $("#splitButton").disabled = !selected || isExporting;
+        $("#deleteButton").disabled = !selected || isExporting;
+        $("#exportButton").disabled = !clips.length || isExporting;
+        $("#playButton").disabled = !clips.length || isExporting;
+        $("#importButton").disabled = isExporting;
+        $("#addTitleButton").disabled = isExporting;
+        $("#zoomInput").disabled = isExporting;
+    }
+
+    function clipAtTime(type, time) {
+        return getTrack(type).filter((clip) => time >= clip.start && time < clip.start + clip.duration)
+            .sort((a, b) => b.start - a.start)[0] || null;
+    }
+
+    function updateMediaElement(element, clip, activeId, setActiveId, type) {
+        if (!clip) {
+            if (element === video) {
+                element.pause();
+                element.classList.remove("active");
+            }
+            setActiveId(null);
+            return;
+        }
+        const asset = getAsset(clip.assetId);
+        if (!asset) return;
+        if (activeId !== clip.id) {
+            element.pause();
+            element.src = asset.url;
+            element.load();
+            setActiveId(clip.id);
+            element.onloadedmetadata = () => {
+                const offset = clip.sourceIn + Math.max(0, playhead - clip.start);
+                if (Number.isFinite(element.duration)) element.currentTime = Math.min(offset, Math.max(0, element.duration - 0.02));
+                if (isPlaying && type === "video") element.play().catch(() => {});
+            };
+        } else if (type !== "image") {
+            const expected = clip.sourceIn + Math.max(0, playhead - clip.start);
+            if (Number.isFinite(element.duration) && Math.abs(element.currentTime - expected) > 0.45) {
+                element.currentTime = Math.min(expected, Math.max(0, element.duration - 0.02));
+            }
+        }
+        if (type === "video") {
+            element.classList.add("active");
+            if (isPlaying && element.paused) element.play().catch(() => {});
+            if (!isPlaying && !element.paused) element.pause();
+        }
+    }
+
+    function renderAtTime(time) {
+        const visual = clipAtTime("visual", time);
+        const audio = clipAtTime("audio", time);
+        const title = clipAtTime("text", time);
+        const hasStill = visual && visual.type === "image";
+        if (!visual) {
+            video.pause();
+            video.classList.remove("active");
+            image.classList.remove("active");
+            activeVisualId = null;
+            $("#previewEmpty").hidden = false;
+            $("#viewerTitle").textContent = "空白画布";
+        } else {
+            $("#previewEmpty").hidden = true;
+            $("#viewerTitle").textContent = visual.name || "图片";
+            if (hasStill) {
+                video.pause();
+                video.classList.remove("active");
+                if (activeVisualId !== visual.id) image.src = getAsset(visual.assetId).url;
+                activeVisualId = visual.id;
+                image.classList.add("active");
+            } else {
+                image.classList.remove("active");
+                updateMediaElement(video, visual, activeVisualId, (id) => { activeVisualId = id; }, "video");
+            }
+        }
+        if (audio) {
+            const asset = getAsset(audio.assetId);
+            if (activeAudioId !== audio.id) {
+                $("#audioPlayer").src = asset.url;
+                $("#audioPlayer").load();
+                activeAudioId = audio.id;
+                $("#audioPlayer").onloadedmetadata = () => {
+                    $("#audioPlayer").currentTime = Math.min(audio.sourceIn + Math.max(0, playhead - audio.start), Math.max(0, $("#audioPlayer").duration - 0.02));
+                    if (isPlaying) $("#audioPlayer").play().catch(() => {});
+                };
+            }
+            const player = $("#audioPlayer");
+            const expected = audio.sourceIn + Math.max(0, playhead - audio.start);
+            if (activeAudioId === audio.id && Number.isFinite(player.duration) && Math.abs(player.currentTime - expected) > 0.5) {
+                player.currentTime = Math.min(expected, Math.max(0, player.duration - 0.02));
+            }
+            if (isPlaying && player.paused) player.play().catch(() => {});
+            if (!isPlaying && !player.paused) player.pause();
+        } else {
+            $("#audioPlayer").pause();
+            activeAudioId = null;
+        }
+        textOverlay.textContent = title ? title.text : "";
+        updateTimeDisplay();
+    }
+
+    function updateTimeDisplay() {
+        $("#currentTime").textContent = `${fmtTime(playhead)} / ${fmtTime(totalDuration())}`;
+        $("#playhead").style.left = `${114 + playhead * pixelsPerSecond}px`;
+    }
+
+    function tick(timestamp) {
+        if (!isPlaying) return;
+        if (lastTick) playhead += Math.min(0.1, (timestamp - lastTick) / 1000);
+        lastTick = timestamp;
+        const duration = totalDuration();
+        if (playhead >= duration) {
+            playhead = duration;
+            renderAtTime(playhead);
+            isPlaying = false;
+            video.pause();
+            $("#audioPlayer").pause();
+            $("#playButton").textContent = "▶";
+            if (recorder && recorder.state === "recording") recorder.stop();
+            return;
+        }
+        renderAtTime(playhead);
+        if (isExporting) drawExportFrame();
+        requestAnimationFrame(tick);
+    }
+
+    function togglePlayback() {
+        if (!clips.length || isExporting) return;
+        if (playhead >= totalDuration()) playhead = 0;
+        isPlaying = !isPlaying;
+        $("#playButton").textContent = isPlaying ? "Ⅱ" : "▶";
+        if (isPlaying) {
+            lastTick = 0;
+            if (audioContext && audioContext.state === "suspended") audioContext.resume();
+            renderAtTime(playhead);
+            requestAnimationFrame(tick);
+        } else {
+            video.pause();
+            $("#audioPlayer").pause();
+            renderAtTime(playhead);
+        }
+    }
+
+    function splitSelectedClip() {
+        const clip = getClip(selectedClipId);
+        if (!clip) return;
+        const cutAt = playhead;
+        if (cutAt <= clip.start + 0.08 || cutAt >= clip.start + clip.duration - 0.08) {
+            notify("播放头需要位于所选片段内部才能分割。", "error");
+            return;
+        }
+        const firstDuration = cutAt - clip.start;
+        const second = {
+            ...clip,
+            id: nextId++,
+            name: clip.name,
+            start: cutAt,
+            duration: clip.duration - firstDuration,
+            sourceIn: clip.sourceIn + firstDuration
+        };
+        clip.duration = firstDuration;
+        clips.push(second);
+        selectedClipId = second.id;
+        renderAll();
+        setTimelineMessage("片段已在播放头位置分割。");
+    }
+
+    function deleteSelectedClip() {
+        if (!getClip(selectedClipId)) return;
+        clips = clips.filter((clip) => clip.id !== selectedClipId);
+        selectedClipId = null;
+        renderAll();
+        setTimelineMessage("已删除所选片段。");
+    }
+
+    function drawExportFrame() {
+        const width = renderCanvas.width;
+        const height = renderCanvas.height;
+        renderContext.fillStyle = "#08090b";
+        renderContext.fillRect(0, 0, width, height);
+        const visual = clipAtTime("visual", playhead);
+        const source = visual && visual.type === "video" ? video : visual && visual.type === "image" ? image : null;
+        if (source && source.readyState !== 0 && (source.tagName === "IMG" ? source.complete : source.readyState >= 2)) {
+            const sourceWidth = source.videoWidth || source.naturalWidth;
+            const sourceHeight = source.videoHeight || source.naturalHeight;
+            if (sourceWidth && sourceHeight) {
+                const ratio = Math.min(width / sourceWidth, height / sourceHeight);
+                const drawWidth = sourceWidth * ratio;
+                const drawHeight = sourceHeight * ratio;
+                renderContext.drawImage(source, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+            }
+        }
+        const title = clipAtTime("text", playhead);
+        if (title && title.text) {
+            renderContext.save();
+            renderContext.font = "bold 58px 'Segoe UI', sans-serif";
+            renderContext.textAlign = "center";
+            renderContext.textBaseline = "top";
+            renderContext.shadowColor = "#000";
+            renderContext.shadowBlur = 12;
+            renderContext.shadowOffsetY = 3;
+            renderContext.fillStyle = "#fff";
+            const lines = title.text.split("\n");
+            lines.forEach((line, index) => renderContext.fillText(line, width / 2, height * 0.16 + index * 72, width * 0.82));
+            renderContext.restore();
+        }
+    }
+
+    function setupAudioRecording(stream) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioContext = audioContext || new AudioContextClass();
+        if (!videoAudioNode) {
+            videoAudioNode = audioContext.createMediaElementSource(video);
+            videoAudioNode.connect(audioContext.destination);
+        }
+        if (!audioAudioNode) {
+            audioAudioNode = audioContext.createMediaElementSource($("#audioPlayer"));
+            audioAudioNode.connect(audioContext.destination);
+        }
+        recordingDestination = audioContext.createMediaStreamDestination();
+        videoAudioNode.connect(recordingDestination);
+        audioAudioNode.connect(recordingDestination);
+        const tracks = recordingDestination.stream.getAudioTracks();
+        if (tracks.length) stream.addTrack(tracks[0]);
+    }
+
+    async function exportVideo() {
+        if (!clips.length || isExporting) return;
+        if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+            notify("当前浏览器不支持视频导出，请使用最新版 Chrome 或 Edge。", "error");
+            return;
+        }
+        const candidates = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+        const mimeType = candidates.find((type) => MediaRecorder.isTypeSupported(type));
+        if (!mimeType) {
+            notify("当前浏览器没有可用的 WebM 编码器。", "error");
+            return;
+        }
+        isExporting = true;
+        updateSelectionButtons();
+        $("#exportButton").textContent = "正在导出…";
+        playhead = 0;
+        renderAtTime(playhead);
+        drawExportFrame();
+        const stream = renderCanvas.captureStream(30);
+        exportStream = stream;
+        try {
+            setupAudioRecording(stream);
+            if (audioContext.state === "suspended") await audioContext.resume();
+            recordingChunks = [];
+            recorder = new MediaRecorder(stream, { mimeType });
+            recorder.addEventListener("dataavailable", (event) => {
+                if (event.data.size) recordingChunks.push(event.data);
+            });
+            recorder.addEventListener("stop", () => {
+                const blob = new Blob(recordingChunks, { type: recorder.mimeType || "video/webm" });
+                if (blob.size) {
+                    const link = document.createElement("a");
+                    const url = URL.createObjectURL(blob);
+                    link.href = url;
+                    link.download = `${$("#projectName").value.trim() || "framecut-project"}.webm`;
+                    link.click();
+                    window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+                    notify("视频导出完成。", "success");
+                } else {
+                    notify("没有生成视频数据，请检查浏览器是否支持此素材格式。", "error");
+                }
+                recordingDestination?.stream.getTracks().forEach((track) => track.stop());
+                if (recordingDestination) {
+                    videoAudioNode?.disconnect(recordingDestination);
+                    audioAudioNode?.disconnect(recordingDestination);
+                }
+                recordingDestination = null;
+                exportStream?.getTracks().forEach((track) => track.stop());
+                exportStream = null;
+                isExporting = false;
+                $("#exportButton").textContent = "导出视频";
+                updateSelectionButtons();
+                renderAll();
+            });
+            recorder.addEventListener("error", (event) => {
+                notify(`视频导出失败：${event.error?.message || "录制出错"}`, "error");
+                if (recorder.state === "recording") recorder.stop();
+            });
+            recorder.start(250);
+            isPlaying = true;
+            $("#playButton").textContent = "Ⅱ";
+            lastTick = 0;
+            renderAtTime(playhead);
+            requestAnimationFrame(tick);
+            setTimelineMessage("正在按时间轴实时合成视频，请保持页面打开。");
+        } catch (error) {
+            stream.getTracks().forEach((track) => track.stop());
+            recordingDestination?.stream.getTracks().forEach((track) => track.stop());
+            if (recordingDestination) {
+                videoAudioNode?.disconnect(recordingDestination);
+                audioAudioNode?.disconnect(recordingDestination);
+                recordingDestination = null;
+            }
+            exportStream = null;
+            isExporting = false;
+            $("#exportButton").textContent = "导出视频";
+            updateSelectionButtons();
+            notify(`无法开始导出：${error.message}`, "error");
+        }
+    }
+
+    $("#importButton").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+        importFiles(fileInput.files);
+        fileInput.value = "";
+    });
+    $("#addTitleButton").addEventListener("click", addTextClip);
+    $("#playButton").addEventListener("click", togglePlayback);
+    $("#splitButton").addEventListener("click", splitSelectedClip);
+    $("#deleteButton").addEventListener("click", deleteSelectedClip);
+    $("#exportButton").addEventListener("click", exportVideo);
+    $("#backButton").addEventListener("click", () => { window.location.href = "../../"; });
+    $("#prevFrameButton").addEventListener("click", () => {
+        playhead = Math.max(0, playhead - 1);
+        renderAll();
+    });
+    $("#nextFrameButton").addEventListener("click", () => {
+        playhead = Math.min(totalDuration(), playhead + 1);
+        renderAll();
+    });
+    $("#zoomInput").addEventListener("input", (event) => {
+        pixelsPerSecond = Number(event.target.value);
+        $("#zoomValue").textContent = `${pixelsPerSecond}%`;
+        renderTimeline();
+    });
+    $("#timelineContent").addEventListener("click", (event) => {
+        if (event.target.closest(".clip")) return;
+        const bounds = $("#timelineContent").getBoundingClientRect();
+        playhead = Math.max(0, Math.min(totalDuration(), (event.clientX - bounds.left - 114) / pixelsPerSecond));
+        renderAll();
+    });
+    $("#timelineContent").addEventListener("dragover", (event) => event.preventDefault());
+    document.addEventListener("keydown", (event) => {
+        if (event.target.matches("input, textarea")) return;
+        if (event.code === "Space") { event.preventDefault(); togglePlayback(); }
+        if (event.key === "Delete" || event.key === "Backspace") deleteSelectedClip();
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "i") {
+            event.preventDefault();
+            fileInput.click();
+        }
+    });
+    window.addEventListener("beforeunload", () => {
+        assets.forEach((asset) => URL.revokeObjectURL(asset.url));
+    });
+
+    const audioPlayer = document.createElement("audio");
+    audioPlayer.id = "audioPlayer";
+    audioPlayer.preload = "auto";
+    audioPlayer.style.display = "none";
+    document.body.append(audioPlayer);
+    renderAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+/* power_factorial_ball - ball plugin style
+   Only affects this ball's lobby card badge color.
+*/
+.ball-badge-power_factorial_ball { --ball-color: #ff5d8f; }

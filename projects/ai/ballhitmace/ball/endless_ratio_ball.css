@@ -1,0 +1,4 @@
+/* endless_ratio_ball - ball plugin style
+   Only affects this ball's lobby card badge color.
+*/
+.ball-badge-endless_ratio_ball { --ball-color: #e8b731; }

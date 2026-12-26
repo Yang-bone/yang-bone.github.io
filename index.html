@@ -1,249 +1,575 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <link rel="icon" href="https://raw.githubusercontent.com/Yang-bone/yang-bone.github.io/main/tou.png" type="image/png">
-        <style>
-            @font-face {
-                font-family: 'Alphacentauri-MVY4p';
-                src: url('Alphacentauri-MVY4p.ttf') format('truetype');
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050a12">
+    <meta name="description" content="YANG-BONE 创意开发者作品集动态介绍">
+    <title>YANG-BONE · 作品集介绍</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Arial, "Microsoft YaHei", sans-serif;
+            background: #050a12;
+            color: #fff;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            --blue: #0096ff;
+            --green: #00ff96;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-width: 320px;
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 45%, rgba(0, 60, 110, .2), transparent 62%),
+                #050a12;
+        }
+
+        #canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .scene {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 24px 96px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .8s ease, visibility .8s ease;
+        }
+
+        .scene.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scene-content {
+            width: min(100%, 1200px);
+            margin: auto;
+        }
+
+        .intro {
+            text-align: center;
+        }
+
+        .title {
+            margin: 0;
+            font-size: clamp(48px, 9vw, 100px);
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-shadow: 0 0 22px rgba(0, 150, 255, .8), 0 0 52px rgba(0, 150, 255, .45);
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+
+        .subtitle {
+            margin: 18px 0 0;
+            color: #b7c2d0;
+            font-size: clamp(18px, 3vw, 30px);
+            animation: fade-up .8s .25s both;
+        }
+
+        .section-title {
+            margin: 0 0 28px;
+            text-align: center;
+            font-size: clamp(32px, 5vw, 50px);
+            text-shadow: 0 0 24px rgba(0, 150, 255, .35);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            min-height: 150px;
+            padding: 22px 16px;
+            border: 1px solid rgba(0, 150, 255, .3);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, .055);
+            text-align: center;
+            opacity: 0;
+            transform: scale(.92);
+        }
+
+        .scene.active .project-card {
+            animation: card-pop .45s ease forwards;
+        }
+
+        .scene.active .project-card:nth-child(2) { animation-delay: .08s; }
+        .scene.active .project-card:nth-child(3) { animation-delay: .16s; }
+        .scene.active .project-card:nth-child(4) { animation-delay: .24s; }
+        .scene.active .project-card:nth-child(5) { animation-delay: .32s; }
+        .scene.active .project-card:nth-child(6) { animation-delay: .4s; }
+        .scene.active .project-card:nth-child(7) { animation-delay: .48s; }
+        .scene.active .project-card:nth-child(8) { animation-delay: .56s; }
+        .scene.active .project-card:nth-child(9) { animation-delay: .64s; }
+
+        .project-card:hover {
+            border-color: rgba(0, 150, 255, .85);
+            box-shadow: 0 0 28px rgba(0, 150, 255, .28);
+            transform: translateY(-4px);
+        }
+
+        .project-icon {
+            margin-bottom: 10px;
+            font-size: 42px;
+        }
+
+        .project-name {
+            margin-bottom: 7px;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .project-desc {
+            color: #aab6c5;
+            font-size: 14px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tech-badge {
+            padding: 14px 25px;
+            border: 1px solid rgba(0, 150, 255, .5);
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(0, 150, 255, .2), rgba(0, 255, 150, .14));
+            font-size: clamp(16px, 2.4vw, 20px);
+            opacity: 0;
+        }
+
+        .scene.active .tech-badge {
+            animation: badge-in .45s ease forwards;
+        }
+
+        .scene.active .tech-badge:nth-child(2) { animation-delay: .08s; }
+        .scene.active .tech-badge:nth-child(3) { animation-delay: .16s; }
+        .scene.active .tech-badge:nth-child(4) { animation-delay: .24s; }
+        .scene.active .tech-badge:nth-child(5) { animation-delay: .32s; }
+        .scene.active .tech-badge:nth-child(6) { animation-delay: .4s; }
+        .scene.active .tech-badge:nth-child(7) { animation-delay: .48s; }
+        .scene.active .tech-badge:nth-child(8) { animation-delay: .56s; }
+
+        .cta {
+            text-align: center;
+        }
+
+        .cta-title {
+            margin: 0 0 30px;
+            font-size: clamp(38px, 7vw, 68px);
+            animation: fade-up .8s ease both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 17px 42px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--blue), var(--green));
+            box-shadow: 0 0 30px rgba(0, 150, 255, .4);
+            color: #001018;
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 700;
+            text-decoration: none;
+            animation: button-pulse 2s ease-in-out infinite;
+        }
+
+        .controls {
+            position: fixed;
+            z-index: 3;
+            right: 16px;
+            bottom: 20px;
+            left: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .control-btn {
+            min-height: 42px;
+            padding: 9px 16px;
+            border: 1px solid rgba(255, 255, 255, .3);
+            border-radius: 999px;
+            background: rgba(12, 22, 35, .78);
+            color: #fff;
+            font: inherit;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease;
+        }
+
+        .control-btn:hover,
+        .control-btn:focus-visible {
+            border-color: rgba(0, 150, 255, .85);
+            background: rgba(25, 50, 75, .95);
+        }
+
+        .control-btn:focus-visible,
+        .cta-button:focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 3px;
+        }
+
+        .progress-track {
+            position: fixed;
+            z-index: 4;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .progress-bar {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--green));
+            transition: width .3s ease;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { text-shadow: 0 0 22px rgba(0, 150, 255, .8), 0 0 52px rgba(0, 150, 255, .45); }
+            50% { text-shadow: 0 0 32px rgba(0, 150, 255, 1), 0 0 68px rgba(0, 150, 255, .7); }
+        }
+
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes card-pop {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes badge-in {
+            to { opacity: 1; }
+        }
+
+        @keyframes button-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.045); }
+        }
+
+        @media (max-width: 700px) {
+            .scene {
+                align-items: flex-start;
+                padding: 40px 16px 94px;
             }
-            @font-face {
-                font-family: 'Adofai';
-                src: url('adofai.otf') format('opentype');
-            }
-            @font-face {
-                font-family: 'Adofai2';
-                src: url('adofai 2.ttf') format('truetype');
-            }
-            body {
-                font-family: Arial, sans-serif;
-                background-image: url('yue.jpg');
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
-                background-attachment: fixed;
-                margin: 0;
-                padding: 20px;
-                position: relative;
-            }
-            body::before {
-                content: '';
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                pointer-events: none;
-                background: linear-gradient(
-                    to bottom,
-                    rgba(0, 0, 0, 0.8) 0%,
-                    transparent 15%,
-                    transparent 85%,
-                    rgba(0, 0, 0, 0.8) 100%
-                );
-                z-index: -1;
-            }
-            body > * {
-                position: relative;
-                z-index: auto;
-            }
-            .new-btn {
-                position: fixed !important;
-                z-index: 999 !important;
-            }
-            h1 {
-                color: #0051ff;
-                text-align: center;
-                font-family: 'Alphacentauri-MVY4p', sans-serif;
-                text-shadow: 0 0 80px #00aeff;
-            }
-            .intro-row {
-                display: flex;
+
+            .scene:first-of-type,
+            .scene:last-of-type {
                 align-items: center;
-                justify-content: center;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 12px;
-                margin: 20px 0;
-                position: relative;
             }
-            .old-page {
-                color: #3E2962;
-                text-align: left;
-                font-size: 24px;
-                text-shadow: 0 0 60px #3E2962;
-                background-color: #D39CB9;
-                padding: 10px 10px;
-                border-radius: 8px;
-                margin: 0;
-                position: absolute;
-                left: 0;
-                font-family: 'Adofai2', sans-serif;
-            }
-            p {
-                color: #666;
-                text-align: center;
-                font-size: 20px;
-                text-shadow: 0 0 60px #6d6d6d;
-                margin: 0;
-                position: absolute;
-                left: 50%;
-                transform: translateX(-50%);
-                font-family: 'Adofai2', sans-serif;
-            }
-            img[src="tou.png"] {
-                display: block;
-                margin: 20px auto;
-                width: 200px;
-                height: 200px;
-                border-radius: 50%;
-                box-shadow: 0 0 20px #3E2962;
-                border: #ffffff solid 5px;
-            }
-            a {
-                display: block;
-                text-align: center;
-                margin-top: 20px;
-                font-size: 18px;
-                color: #D39CB9;
-                text-decoration: none;
-                text-shadow: 0 0 60px #3E2962;
-                font-family: 'Adofai2', sans-serif;
-            }
-            .new-btn {
-                position: fixed !important;
-                top: 20px;
-                right: 20px;
-                display: inline-block;
-                margin-top: 0;
-                padding: 10px 16px;
-                background: linear-gradient(135deg, #3E2962, #D39CB9);
-                color: #ffffff;
-                border-radius: 999px;
-                font-weight: bold;
-                box-shadow: 0 0 15px #D39CB9;
-                z-index: 999 !important;
-                font-family: 'Adofai', sans-serif;
-            }
-            .new-btn:hover {
-                transform: scale(1.05);
-            }
-            h3 {
-                color: #3a137c;
-                text-align: center;
-                font-size: 24px;
-                text-shadow: 0 0 60px #3E2962;
-                font-family: 'Adofai2', sans-serif;
-            }
-            h1[class="lines"] {
-                color: #3E2962;
-                text-align: center;
-                font-size: 24px;
-                text-shadow: 0 0 60px #3E2962;
-                font-family: 'Adofai2', sans-serif;
-            }
-            img[src="h.jpg"] {
-                border-radius: 20%;
-                text-align: center;
-                width: 5%;
-                height: 10%;
-                margin: 20px auto;
-                display: block;
-            }
-            a[href="https://yang-bone.github.io/heihei"] {
-                color: #00000049;
-                font-size: 8px;
-                text-shadow: 0 0 60px #00000049;
-                text-align: right;
-            }
-            h2 {
-                color: #ff00aa;
-                text-align: center;
-                font-size: 28px;
-                text-shadow: 0 0 60px #ff00aa;
-            }
-            iframe {
-                width: 100%;
-                height: 100%;
-            }
-            a[class="icp-link"] {
-                display: block;
-                text-align: center;
-                margin-top: 20px;
-                font-size: 14px;
-                color: #D39CB9;
-                text-decoration: none;
-                text-shadow: 0 0 60px #3E2962;
-                font-family: 'Adofai', sans-serif;
-            }
-        </style>
-        <title>About Yang_bone</title>
-        <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
-        <script>LA.init({id:"3RK1RPuZ7uEyB5GC",ck:"3RK1RPuZ7uEyB5GC",autoTrack:true})</script>
-    </head>
 
+            .project-card {
+                min-height: 132px;
+                padding: 18px 10px;
+            }
 
-    <body>
-        <a class="new-btn" href="https://yang-bone.github.io/new">New</a>
-        <h1>About Me(Yang_bone)</h1>
-        <div class="intro-row">
-            <h3 class="old-page">Old page</h3>
-            <p>Welcome to my website!</p>
+            .project-icon {
+                font-size: 34px;
+            }
+
+            .project-name {
+                font-size: 16px;
+            }
+
+            .tech-stack {
+                gap: 12px;
+            }
+
+            .tech-badge {
+                padding: 11px 17px;
+            }
+
+            .controls {
+                bottom: 16px;
+                gap: 6px;
+            }
+
+            .control-btn {
+                min-height: 40px;
+                padding: 8px 11px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .control-btn {
+                padding: 8px 9px;
+                font-size: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas" aria-hidden="true"></canvas>
+
+    <section class="scene active" id="scene1" aria-label="开场">
+        <div class="scene-content intro">
+            <h1 class="title">YANG-BONE</h1>
+            <p class="subtitle">创意开发者 · 作品集</p>
         </div>
-        <img src="tou.png" alt="Tou Image">
-        <h3>我的帐号:</h3>
-        <a href="https://www.ccw.site/student/6540f18c1ddb475eb21f6948">🛠️My CCW Profile🛠️
-        </a>
-        <h1 class="lines">--------------------------------------------------------------</h1>
-        <a href="https://www.kuaishou.com/profile/3xk5msg2bdegdzc"
-        >▶️My Kuaishou Profile▶️
-        </a>
-        <h1 class="lines">--------------------------------------------------------------</h1>
-        <a href="https://space.bilibili.com/3546611758140340">👁️‍🗨️My Bilibili Profile👁️‍🗨️
-            </a>
-        <h1 class="lines">--------------------------------------------------------------</h1>
-        <a href="https://github.com/Yang-bone">😸My GitHub Profile😸
-        </a>
-        <h1 class="lines">---------------------------------------------------------------</h1>
-        <a href="https://create.codelab.club/users/Yang_b1/">🔔My Codelab Profile🔔
-        </a>
-        <h1 class="lines">---------------------------------------------------------------</h1>
-        <a href="https://qm.qq.com/q/IDxHeQaXFS">🐧My QQ Profile🐧
-        </a>
-        <h1>👇</h1>
-        <h1> </h1>
-        <h1> </h1>
-        <h1> </h1>
-        <h1> </h1>
-        <img src="h.jpg" alt="h">
-        <a href="https://yang-bone.github.io/heihei">🔗我的黑黑页面🔗</a>
-        <h1> </h1>
-        <h1> </h1>
-        <h1> </h1>
-        <script>
-            // 获取所有的 <a> 标签（改名为避免重复）
-            const linkElems = document.querySelectorAll('a');
+    </section>
 
-            // 遍历每个链接，添加点击事件监听器
-            linkElems.forEach(link => {
-                link.addEventListener('click', (event) => {
-                    // 阻止默认的跳转行为并在新标签打开链接
+    <section class="scene" id="scene2" aria-label="精选项目">
+        <div class="scene-content">
+            <h2 class="section-title">精选项目</h2>
+            <div class="projects-grid">
+                <article class="project-card"><div class="project-icon">🤖</div><div class="project-name">AI 项目</div><div class="project-desc">人工智能应用</div></article>
+                <article class="project-card"><div class="project-icon">🔍</div><div class="project-name">DeepSeekPet</div><div class="project-desc">浏览器中的智能搜索</div></article>
+                <article class="project-card"><div class="project-icon">🧪</div><div class="project-name">MBTI 测试</div><div class="project-desc">性格分析工具</div></article>
+                <article class="project-card"><div class="project-icon">🐸</div><div class="project-name">Milk Frog Water</div><div class="project-desc">创意游戏项目</div></article>
+                <article class="project-card"><div class="project-icon">🐍</div><div class="project-name">Snake</div><div class="project-desc">经典贪吃蛇</div></article>
+                <article class="project-card"><div class="project-icon">✂️</div><div class="project-name">Video Clipper</div><div class="project-desc">视频剪辑工具</div></article>
+                <article class="project-card"><div class="project-icon">📝</div><div class="project-name">Word Game</div><div class="project-desc">文字游戏</div></article>
+                <article class="project-card"><div class="project-icon">❓</div><div class="project-name">Questionnaire</div><div class="project-desc">问卷系统</div></article>
+                <article class="project-card"><div class="project-icon">🌐</div><div class="project-name">WebWall</div><div class="project-desc">网站展示墙</div></article>
+            </div>
+        </div>
+    </section>
+
+    <section class="scene" id="scene3" aria-label="技术栈">
+        <div class="scene-content">
+            <h2 class="section-title">技术栈</h2>
+            <div class="tech-stack">
+                <div class="tech-badge">🎨 HTML5</div>
+                <div class="tech-badge">💎 CSS3</div>
+                <div class="tech-badge">⚡ JavaScript</div>
+                <div class="tech-badge">🎯 Canvas</div>
+                <div class="tech-badge">🤖 AI/ML</div>
+                <div class="tech-badge">🎮 Game Dev</div>
+                <div class="tech-badge">🎬 Video Tech</div>
+                <div class="tech-badge">🌟 Web Design</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="scene" id="scene4" aria-label="访问网站">
+        <div class="scene-content cta">
+            <h2 class="cta-title">探索更多作品</h2>
+            <a href="https://yang-bone.github.io/new" class="cta-button">访问网站</a>
+        </div>
+    </section>
+
+    <nav class="controls" aria-label="播放控制">
+        <button class="control-btn" id="prevBtn" type="button" aria-label="上一页">◀ 上一页</button>
+        <button class="control-btn" id="playBtn" type="button" aria-label="播放">▶ 播放</button>
+        <button class="control-btn" id="nextBtn" type="button" aria-label="下一页">下一页 ▶</button>
+        <button class="control-btn" id="restartBtn" type="button" aria-label="重新开始">↻ 重播</button>
+    </nav>
+    <div class="progress-track" role="progressbar" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <script>
+        (() => {
+            const canvas = document.getElementById("canvas");
+            const context = canvas.getContext("2d");
+            const scenes = Array.from(document.querySelectorAll(".scene"));
+            const progressTrack = document.querySelector(".progress-track");
+            const progressBar = document.getElementById("progressBar");
+            const playButton = document.getElementById("playBtn");
+            const particleCount = 110;
+            const sceneDuration = 5000;
+            const particles = [];
+            let currentScene = 0;
+            let isPlaying = false;
+            let timer = null;
+            let width = 0;
+            let height = 0;
+
+            function resizeCanvas() {
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.round(width * pixelRatio);
+                canvas.height = Math.round(height * pixelRatio);
+                context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            }
+
+            function createParticles() {
+                for (let i = 0; i < particleCount; i += 1) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.45,
+                        vy: (Math.random() - 0.5) * 0.45,
+                        radius: Math.random() * 1.8 + 0.8,
+                        alpha: Math.random() * 0.45 + 0.2
+                    });
+                }
+            }
+
+            function drawParticles() {
+                context.clearRect(0, 0, width, height);
+
+                particles.forEach((particle, index) => {
+                    particle.x += particle.vx;
+                    particle.y += particle.vy;
+
+                    if (particle.x < 0 || particle.x > width) particle.vx *= -1;
+                    if (particle.y < 0 || particle.y > height) particle.vy *= -1;
+
+                    context.beginPath();
+                    context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                    context.fillStyle = `rgba(0, 150, 255, ${particle.alpha})`;
+                    context.fill();
+
+                    for (let otherIndex = index + 1; otherIndex < particles.length; otherIndex += 1) {
+                        const other = particles[otherIndex];
+                        const dx = particle.x - other.x;
+                        const dy = particle.y - other.y;
+                        const distance = Math.hypot(dx, dy);
+
+                        if (distance < 100) {
+                            context.beginPath();
+                            context.moveTo(particle.x, particle.y);
+                            context.lineTo(other.x, other.y);
+                            context.strokeStyle = `rgba(0, 150, 255, ${0.18 * (1 - distance / 100)})`;
+                            context.lineWidth = 0.5;
+                            context.stroke();
+                        }
+                    }
+                });
+
+                window.requestAnimationFrame(drawParticles);
+            }
+
+            function showScene(index) {
+                currentScene = Math.max(0, Math.min(index, scenes.length - 1));
+                scenes.forEach((scene, sceneIndex) => {
+                    const active = sceneIndex === currentScene;
+                    scene.classList.toggle("active", active);
+                    scene.setAttribute("aria-hidden", String(!active));
+                });
+
+                const progress = ((currentScene + 1) / scenes.length) * 100;
+                progressBar.style.width = `${progress}%`;
+                progressTrack.setAttribute("aria-valuenow", String(progress));
+            }
+
+            function stop() {
+                isPlaying = false;
+                window.clearTimeout(timer);
+                timer = null;
+                playButton.textContent = "▶ 播放";
+                playButton.setAttribute("aria-label", "播放");
+            }
+
+            function advance() {
+                if (!isPlaying) return;
+                if (currentScene === scenes.length - 1) {
+                    stop();
+                    return;
+                }
+
+                showScene(currentScene + 1);
+                timer = window.setTimeout(advance, sceneDuration);
+            }
+
+            function play() {
+                if (isPlaying) return;
+                if (currentScene === scenes.length - 1) showScene(0);
+                isPlaying = true;
+                playButton.textContent = "⏸ 暂停";
+                playButton.setAttribute("aria-label", "暂停");
+                timer = window.setTimeout(advance, sceneDuration);
+            }
+
+            function goToScene(index) {
+                stop();
+                showScene(index);
+            }
+
+            document.getElementById("prevBtn").addEventListener("click", () => {
+                goToScene(currentScene - 1);
+            });
+            document.getElementById("nextBtn").addEventListener("click", () => {
+                if (currentScene === scenes.length - 1) {
+                    stop();
+                } else {
+                    goToScene(currentScene + 1);
+                }
+            });
+            playButton.addEventListener("click", () => {
+                if (isPlaying) stop();
+                else play();
+            });
+            document.getElementById("restartBtn").addEventListener("click", () => {
+                stop();
+                showScene(0);
+                play();
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
+                if (event.key === "ArrowLeft") goToScene(currentScene - 1);
+                if (event.key === "ArrowRight") {
+                    if (currentScene < scenes.length - 1) goToScene(currentScene + 1);
+                    else stop();
+                }
+                if (event.code === "Space" && !event.target.matches("button, a")) {
                     event.preventDefault();
-                    const url = link.getAttribute('href');
-                    if (url) window.open(url, '_blank');
-                });
+                    if (isPlaying) stop();
+                    else play();
+                }
+                if (event.key.toLowerCase() === "r") {
+                    stop();
+                    showScene(0);
+                    play();
+                }
             });
 
-            // 图片点击跳转（单独变量名）
-            const imgElems = document.querySelectorAll('img[src="tou.png"]');
-            imgElems.forEach(img => {
-                img.addEventListener('click', () => {
-                    window.open('https://yang-bone.github.io/mytou', '_blank');
-                });
-            });
-        </script>
-        <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
-        <script>LA.init({id:"3RK1RPuZ7uEyB5GC",ck:"3RK1RPuZ7uEyB5GC",autoTrack:true})</script>
-        <a target="_blank" title="51la网站统计" href="https://v6.51.la/land/3RK1RPuZ7uEyB5GC"><img src="https://sdk.51.la/icon/2-2.png"></a>
-        <script id="LA-DATA-WIDGET" crossorigin="anonymous" charset="UTF-8" src="https://v6-widget.51.la/v6/3RK1RPuZ7uEyB5GC/quote.js?theme=#33D279,#FF0000,#1EDA60,#5500FF,#3300FF,#33D279,15&f=12"></script>
-        <a class="icp-link" href="https://icp.gov.moe/?keyword=20264052" target="_blank">萌ICP备20264052号</a>
-    </body>
+            window.addEventListener("resize", resizeCanvas);
+            resizeCanvas();
+            createParticles();
+            showScene(0);
+            drawParticles();
+            window.setTimeout(play, 1000);
+        })();
+    </script>
+</body>
 </html>

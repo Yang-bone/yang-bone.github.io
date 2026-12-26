@@ -1,0 +1,4 @@
+﻿/* thunder_ball - ball plugin style
+   Only affects this ball's lobby card badge color.
+*/
+.ball-badge-thunder_ball { --ball-color: #ccc; }

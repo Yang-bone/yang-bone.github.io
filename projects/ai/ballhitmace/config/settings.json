@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "appName": "打砖块竞速 · Ball Hit Mace",
+  "canvas": {
+    "minWidth": 320,
+    "minHeight": 240
+  },
+  "recorder": {
+    "fps": 60,
+    "bitrate": 8000000,
+    "preferMime": "video/mp4;codecs=avc1.42E01E",
+    "fallbackMime": "video/webm;codecs=vp9"
+  },
+  "defaults": {
+    "cameraMode": "best",
+    "ballCount": 2,
+    "record": false,
+    "sound": false
+  },
+  "limits": {
+    "layers": [1, 60],
+    "bricksPerLayer": [1, 20],
+    "ballCount": [2, 10],
+    "trackCount": [1, 8],
+    "simSpeed": [0.25, 8]
+  },
+  "note": "本文件是默认值参考。实际比赛参数以大厅界面填写为准；想改球的行为请到 ball/ 目录编辑对应球的 js 插件，想改玩法/界面/开场请到 plugins/ 目录加系统插件。"
+}

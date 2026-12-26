@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>打砖块竞速 · Ball Hit Mace</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="plugins/plugin_manager.css">
+</head>
+<body>
+
+<!-- ========== 加载进度（真实读取每个插件文件） ========== -->
+<div id="loader" class="loader-screen">
+  <div class="loader-content">
+    <h2>正在读取本地资源</h2>
+    <div class="progress-bar-bg"><div id="progress-fill" class="progress-bar-fill"></div></div>
+    <p id="loading-status">准备加载...</p>
+    <p id="loading-errors" class="loader-errors"></p>
+  </div>
+</div>
+
+<!-- ========== 大厅 ========== -->
+<div id="lobby" class="lobby">
+  <header class="lobby-head">
+    <div>
+      <h1>打砖块竞速</h1>
+      <p class="tagline">选球 · 自定义赛道 · 最先落到自己层级最底部的球获胜，对手被消灭</p>
+    </div>
+    <div class="lobby-head-actions">
+      <button id="btn-tutorial" class="btn-ghost" type="button">使用教程</button>
+    </div>
+  </header>
+
+  <!-- 参赛球数 -->
+  <section class="panel">
+    <h2 class="panel-title">参赛球数</h2>
+    <div class="row-inline">
+      <label class="fld fld-narrow">
+        <span class="fld-label">同场球数</span>
+        <select id="ball-count">
+          <option value="2" selected>2 个球（推荐）</option>
+          <option value="3">3 个球</option>
+          <option value="4">4 个球</option>
+          <option value="custom">自定义…</option>
+        </select>
+      </label>
+      <label class="fld fld-narrow fld-custom" id="ball-count-custom-box">
+        <span class="fld-label">自定义球数（2-10）</span>
+        <input id="ball-count-custom" type="number" min="2" max="10" step="1" value="5">
+      </label>
+      <p class="hint">每个球在自己的赛道内竞速，赛道数量随球数自动扩展；上限 10 球，太多会卡。</p>
+    </div>
+  </section>
+
+  <!-- 球配置 -->
+  <section class="panel">
+    <h2 class="panel-title">球配置（技能 / 属性 / 外观）</h2>
+    <div id="ball-slots" class="ball-slots"></div>
+  </section>
+
+  <!-- 赛道配置 -->
+  <section class="panel">
+    <h2 class="panel-title">赛道自定义</h2>
+    <div id="track-form" class="form-grid"></div>
+    <p id="summary" class="hint"></p>
+  </section>
+
+  <!-- 规则开关 -->
+  <section class="panel">
+    <h2 class="panel-title">比赛规则</h2>
+    <div id="rules" class="rules-grid"></div>
+  </section>
+
+  <!-- 视角与录制 -->
+  <section class="panel">
+    <h2 class="panel-title">视角与录制</h2>
+    <div class="row-block">
+      <span class="fld-label">开局视角</span>
+      <div class="radio-row">
+        <label class="radio"><input type="radio" name="camera" value="fixed"><span>固定视角</span><i>锁定场地中央</i></label>
+        <label class="radio"><input type="radio" name="camera" value="best" checked><span>最好视角</span><i>自动切到进度最快的球</i></label>
+        <label class="radio"><input type="radio" name="camera" value="all"><span>全部视角</span><i>一次看完所有赛道</i></label>
+        <label class="radio"><input type="radio" name="camera" value="drag"><span>自由视角</span><i>鼠标拖动 + 滚轮缩放</i></label>
+      </div>
+      <p class="hint">比赛中随时可切换：按 V 循环，或直接拖动画面切到自由视角。</p>
+    </div>
+    <div class="row-block">
+      <label class="check"><input type="checkbox" id="opt-record"><span>录制本次比赛</span><i>比赛结束后导出视频文件</i></label>
+      <p id="record-note" class="note">导出优先使用 MP4；浏览器不支持时自动改用 WebM。</p>
+      <label class="check"><input type="checkbox" id="opt-sound"><span>开启音效</span><i>撞击、击碎、技能、胜利提示音</i></label>
+    </div>
+  </section>
+
+  <!-- 预设 -->
+  <section class="panel">
+    <h2 class="panel-title">预设与配置</h2>
+    <div class="row-inline">
+      <label class="fld">
+        <span class="fld-label">载入预设</span>
+        <select id="preset-select"></select>
+      </label>
+      <label class="fld">
+        <span class="fld-label">预设名称</span>
+        <input id="preset-name" type="text" placeholder="例如：我的地狱难度">
+      </label>
+      <button id="btn-save-preset" class="btn-ghost" type="button">保存为预设</button>
+      <button id="btn-export" class="btn-ghost" type="button">导出配置 JSON</button>
+      <button id="btn-import" class="btn-ghost" type="button">导入配置 JSON</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <!-- 操作 -->
+  <div class="btn-bar">
+    <button id="btn-start" class="btn-start" type="button">开始比赛</button>
+    <button id="btn-random" class="btn-action" type="button">随机配置</button>
+    <button id="btn-reset" class="btn-action" type="button">重置默认</button>
+  </div>
+
+  <!-- 系统插件往大厅注入的自定义区块容器 -->
+  <div id="plugin-lobby"></div>
+
+  <footer class="lobby-foot">
+    <p>玩法：球从赛道顶部出发，在重力与反弹中向下击穿砖块层。最先落到自己赛道最底部终点线的球获胜，其余球被消灭；开启砖块反伤时，耐久耗尽的球也会当场出局。</p>
+  </footer>
+</div>
+
+<!-- ========== 比赛画面 ========== -->
+<div id="game-screen" class="game-screen" style="display:none">
+  <div class="game-topbar">
+    <div class="topbar-left">
+      <span id="hud-state" class="hud-chip">进行中</span>
+      <span id="hud-time" class="hud-chip">时间 0.0s</span>
+      <span id="hud-speed" class="hud-chip">速度 x1.00</span>
+      <span id="hud-camera" class="hud-chip">视角 最好视角</span>
+    </div>
+    <div class="topbar-right">
+      <button id="btn-pause" class="btn-mini" type="button">暂停</button>
+      <button class="btn-mini" type="button" data-cam="fixed">固定</button>
+      <button class="btn-mini" type="button" data-cam="best">最好</button>
+      <button class="btn-mini" type="button" data-cam="all">全部</button>
+      <button class="btn-mini" type="button" data-cam="drag">自由</button>
+      <span class="topbar-sep"></span>
+      <button id="btn-vectors" class="btn-mini is-on" type="button" title="显示/隐藏球身上的速度矢量（快捷键 T）">矢量</button>
+      <label class="topbar-slider" title="矢量长度比例">
+        <span>长短</span>
+        <input id="vec-scale" type="range" min="2" max="30" step="1" value="9">
+      </label>
+      <button id="btn-save-video" class="btn-mini" type="button" disabled>导出视频</button>
+      <button id="btn-back" class="btn-mini btn-back" type="button">返回大厅</button>
+    </div>
+  </div>
+
+  <div id="canvas-wrap" class="canvas-wrap">
+    <canvas id="game-canvas" tabindex="0"></canvas>
+    <div id="ball-cards" class="ball-cards"></div>
+    <div class="rec-indicator">
+      <span id="rec-dot" class="rec-dot"></span>
+      <span id="rec-note">未录制</span>
+    </div>
+    <div class="key-hint">空格 暂停 · V 切换视角 · T 矢量开关 · F 释放技能 · 1/2/3/4 调速 · 拖动平移 · 滚轮缩放 · Esc 返回大厅</div>
+    <div id="result-panel" class="result-panel" style="display:none">
+      <h2 id="result-title"></h2>
+      <p id="result-sub"></p>
+      <div class="result-actions">
+        <button id="btn-again" class="btn-start" type="button">再来一局</button>
+        <button id="btn-result-video" class="btn-action" type="button">导出视频</button>
+        <button id="btn-result-lobby" class="btn-action" type="button">返回大厅</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 教程弹窗 ========== -->
+<div id="tutorial-modal" class="modal">
+  <div class="modal-content">
+    <button id="close-tutorial" class="modal-close" type="button">×</button>
+    <div id="tutorial-body"></div>
+  </div>
+</div>
+
+<!-- 球插件清单（必须先于插件管理器加载） -->
+<script src="js/utils.js"></script>
+<script src="js/savecode.js"></script>
+<script src="js/ball_registry.js"></script>
+<script src="plugins/plugin_registry.js"></script>
+<script src="plugins/plugin_manager.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/world.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/recorder.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

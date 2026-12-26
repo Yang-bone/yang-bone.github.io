@@ -1,0 +1,4 @@
+/* power_matrix_ball - ball plugin style
+   Only affects this ball's lobby card badge color.
+*/
+.ball-badge-power_matrix_ball { --ball-color: #c77dff; }

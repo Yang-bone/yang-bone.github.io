@@ -1,0 +1,4 @@
+﻿/* vampire_ball - ball plugin style
+   Only affects this ball's lobby card badge color.
+*/
+.ball-badge-vampire_ball { --ball-color: #ccc; }
